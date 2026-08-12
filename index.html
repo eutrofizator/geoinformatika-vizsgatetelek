@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geoinformatika — vizsgatételek</title>
+<style>
+
+:root{
+  --paper:#EDF0EF; --paper2:#F7F9F8; --ink:#132229; --ink2:#3B4E57;
+  --line:#A8B8BC; --line2:#CBD6D8;
+  --red:#B31E38; --blue:#1E5F86; --ochre:#9A741B; --green:#2C6B50;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; padding:0 0 60px;
+  background:var(--paper);
+  background-image:
+    linear-gradient(var(--line2) .5px,transparent .5px),
+    linear-gradient(90deg,var(--line2) .5px,transparent .5px);
+  background-size:18px 18px;
+  color:var(--ink);
+  font-family:"Charter","Bitstream Charter","Iowan Old Style",Georgia,serif;
+  font-size:15px; line-height:1.55;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3,.disp,.eyebrow,.tag,th,.num-badge,.tblock b{
+  font-family:"Bahnschrift","DIN Alternate","DIN Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  font-stretch:condensed;
+}
+/* ---------- fejléc ---------- */
+header{
+  margin:24px 0 26px; background:var(--ink); color:#E7EDEE;
+  border:1px solid var(--ink); position:relative; overflow:hidden;
+}
+header .bar{display:flex;align-items:stretch;flex-wrap:wrap}
+header .no{
+  background:var(--red); color:#fff; padding:14px 18px; min-width:92px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+header .no .k{font-size:11px;letter-spacing:.18em;opacity:.85}
+header .no .v{font-size:40px;line-height:1;font-weight:700;font-family:"Bahnschrift","DIN Alternate","Arial Narrow",sans-serif}
+header .t{padding:12px 20px;flex:1 1 320px}
+header .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8FB4C4}
+header h1{margin:2px 0 0;font-size:26px;line-height:1.15;font-weight:600;letter-spacing:.01em}
+/* ---------- szekciók ---------- */
+section{margin:0 0 26px;break-inside:avoid}
+h2{
+  display:flex;align-items:baseline;gap:12px;
+  margin:0 0 12px;font-size:19px;font-weight:600;letter-spacing:.02em;
+  border-bottom:2px solid var(--ink);padding-bottom:6px;
+}
+h2 .num-badge{
+  font-size:12px;letter-spacing:.12em;background:var(--ink);color:#fff;
+  padding:3px 8px;border-radius:1px;flex:none;
+}
+h3{margin:0 0 6px;font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink2)}
+.card{background:var(--paper2);border:1px solid var(--line);padding:14px 16px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.def{border-left:5px solid var(--red);background:var(--paper2);padding:14px 16px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.def .lead{font-size:16.5px}
+b,strong{color:var(--ink)}
+.hl{background:linear-gradient(transparent 58%,#F2D9A8 58%);padding:0 1px}
+ul{margin:6px 0;padding-left:18px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--ink2)}
+/* számozott adatblokkok */
+.tblock{display:flex;gap:10px;align-items:flex-start;background:var(--paper2);border:1px solid var(--line);padding:12px 13px}
+.tblock .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;font-family:"Bahnschrift","Arial Narrow",sans-serif}
+.tblock b{display:block;font-size:14px;letter-spacing:.03em;margin-bottom:2px}
+/* lépéssor */
+.steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+.step{background:var(--paper2);border:1px solid var(--line);border-top:4px solid var(--blue);padding:12px 13px;position:relative}
+.step .lab{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:11px;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+.step h4{margin:2px 0 6px;font-size:14.5px;font-family:"Bahnschrift","Arial Narrow",sans-serif;letter-spacing:.02em}
+/* képlet */
+.eq{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--ochre);
+  padding:12px 14px;margin:10px 0;overflow-x:auto;
+  font-family:"Cambria Math","Latin Modern Math",Cambria,Georgia,serif;
+  font-size:17px;text-align:center;
+}
+.eq .cap{display:block;font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);text-align:left;margin-bottom:8px}
+i.v{font-style:italic}
+sub{font-size:.7em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:-0.55em;text-align:center;margin:0 .18em}
+.frac>span{padding:0 .4em}
+.frac>span:first-child{border-bottom:1.4px solid currentColor;padding-bottom:2px}
+.frac>span:last-child{padding-top:2px}
+.frac.sm{font-size:.86em}
+/* táblázat */
+table{width:100%;border-collapse:collapse;background:var(--paper2);font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff;font-weight:600;letter-spacing:.05em;font-size:12px;text-transform:uppercase}
+tbody tr:nth-child(even){background:#fff}
+/* jelölők */
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:2px 7px;border:1px solid currentColor;vertical-align:2px}
+.tag.plus{color:var(--green)}
+.tag.warn{color:var(--red)}
+.note{border:1px dashed var(--green);background:#F1F6F3;padding:11px 14px;font-size:13.5px;color:#1F4A38}
+.note b{color:var(--green)}
+.warn{border:1px solid var(--red);background:#FBF1F3;padding:11px 14px;font-size:13.5px}
+.warn b{color:var(--red)}
+svg{display:block;max-width:100%;height:auto;margin:0 auto}
+figure{margin:0}
+figcaption{font-size:12px;color:var(--ink2);text-align:center;margin-top:6px;font-style:italic}
+/* pecsét / lábléc */
+footer{
+  margin-top:30px;border:1px solid var(--ink);background:var(--paper2);
+  display:grid;grid-template-columns:1.6fr 1fr 1fr;font-size:12px;
+}
+@media(max-width:700px){footer{grid-template-columns:1fr}}
+footer div{padding:10px 14px;border-right:1px solid var(--line)}
+footer div:last-child{border-right:0}
+footer .k{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);display:block}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  section,figure,table,.card{break-inside:avoid}
+  header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* --- bővített elemek --- */
+.ex{border:1px solid var(--blue);background:#EFF4F8;padding:12px 15px;margin:10px 0;font-size:13.5px}
+.ex b{color:var(--blue)}
+.ex .lab{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:4px}
+.gloss{background:var(--paper2);border:1px solid var(--line);padding:0;font-size:13.5px}
+.gloss dl{margin:0;display:grid;grid-template-columns:auto 1fr}
+@media(max-width:700px){.gloss dl{grid-template-columns:1fr}}
+.gloss dt{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-weight:600;padding:8px 12px;border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);white-space:nowrap;background:#fff}
+.gloss dd{margin:0;padding:8px 12px;border-bottom:1px solid var(--line2)}
+.qa{border-left:5px solid var(--ink);background:var(--paper2);padding:4px 0;margin:10px 0}
+.qa .q{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-weight:600;padding:8px 14px 2px;font-size:14px}
+.qa .a{padding:0 14px 10px;font-size:13.5px}
+.qa .q:before{content:"K:";color:var(--red);margin-right:6px}
+.qa .a:before{content:"V:";color:var(--green);font-family:"Bahnschrift","Arial Narrow",sans-serif;font-weight:600;margin-right:6px}
+.two-col{column-count:2;column-gap:22px}
+@media(max-width:760px){.two-col{column-count:1}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:0;font-size:13.5px;border:1px solid var(--line)}
+.kv>div{padding:7px 11px;border-bottom:1px solid var(--line2);background:var(--paper2)}
+.kv>div:nth-child(odd){background:#fff;font-family:"Cascadia Mono","SF Mono",Consolas,monospace;white-space:nowrap;border-right:1px solid var(--line2)}
+
+body{padding:0}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+.hero{border:2px solid var(--ink);background:#fff;padding:22px 24px;margin-bottom:26px}
+.hero h1{font-family:var(--sans);font-size:26px;letter-spacing:.02em;margin:0 0 6px}
+.hero p{margin:0;color:var(--muted);font-size:14px}
+.stats{display:flex;gap:26px;margin-top:14px;flex-wrap:wrap}
+.stat b{font-family:var(--sans);font-size:20px;color:var(--red);display:block;line-height:1.1}
+.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+h2.sec{font-family:var(--sans);font-size:17px;letter-spacing:.06em;text-transform:uppercase;
+  border-bottom:2px solid var(--ink);padding-bottom:6px;margin:34px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.tile{display:flex;gap:12px;text-decoration:none;color:inherit;background:#fff;
+  border:1px solid var(--rule);border-left:4px solid var(--blue);padding:12px 14px;transition:.12s}
+.tile:hover{border-left-color:var(--red);box-shadow:0 3px 10px rgba(19,34,41,.13);transform:translateY(-1px)}
+.tile .no{font-family:var(--sans);font-size:19px;font-weight:700;color:var(--blue);
+  min-width:30px;line-height:1.15}
+.tile:hover .no{color:var(--red)}
+.tile .ttl{display:block;font-weight:700;font-size:13.5px;line-height:1.35;margin-bottom:5px}
+.tile .kw{display:block;font-size:10.5px;color:var(--muted);line-height:1.45}
+.sub2 .tile{border-left-color:var(--green)}
+.sub2 .tile .no{color:var(--green)}
+.sub2 .tile:hover{border-left-color:var(--red)}
+.sub2 .tile:hover .no{color:var(--red)}
+.note-box{border-left:4px solid var(--ochre);background:#F7F3E6;padding:12px 16px;margin:18px 0;font-size:13px}
+footer.f{margin-top:44px;border-top:1px solid var(--rule);padding-top:14px;font-size:11.5px;color:var(--muted)}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Geoinformatika — vizsgatételek</h1>
+    <p>Két tárgy, 40 tétel. Minden lap önálló: ábrák, fogalomtár, várható visszakérdezések, feleletváz.</p>
+    <div class="stats">
+      <div class="stat"><b>40</b><span>tétel</span></div>
+      <div class="stat"><b>2</b><span>tárgy</span></div>
+      <div class="stat"><b>38</b><span>egyedi anyag</span></div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <b>Az Alkalmazások 1. és 2. tétele szó szerint azonos az Adatgyűjtés 19. és 20. tételével</b> — ha az egyiket tudod, a másik is megvan. Ezért 40 lap, de 38 különböző anyag.
+  </div>
+
+  <h2 class="sec">Geoinformatikai adatgyűjtés</h2>
+  <div class="grid">
+      <a class="tile" href="adatgyujtes-01-digitalis-ortofoto.html">
+        <span class="no">01</span>
+        <span class="body">
+          <span class="ttl">A digitális ortofotó előállításának folyamata, az előállításhoz szükséges kiinduló adatok</span>
+          <span class="kw">ortofotó · Δr = ΔZ·r/Z₀ · kollinearitás · DDM/DFM · indirekt · resampling · seamline</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-02-legiharomszogeles.html">
+        <span class="no">02</span>
+        <span class="body">
+          <span class="ttl">Légiháromszögelési eljárások módszerei, a mérés és számítás menete</span>
+          <span class="kw">pontsűrítés · illesztő vs. kapcsoló · 7 vs. 6 paraméter · bundle · v = A·x + l · N·x = n</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-03-kiertekelesi-modszerek.html">
+        <span class="no">03</span>
+        <span class="body">
+          <span class="ttl">Kiértékelési módszerek a digitális fotogrammetriában</span>
+          <span class="kw">projektív 8/4 · monoplotting · DLT 11/6 · b·c/p · x- és y-parallaxis · pontonkénti–vonalas–tónusos</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-04-ingatlan-nyilvantartas.html">
+        <span class="no">04</span>
+        <span class="body">
+          <span class="ttl">Az ingatlan-nyilvántartás alapelvei, részei, tárgya és tartalma</span>
+          <span class="kw">6 alapelv · konstitutív/deklaratív · ranghely = iktatás · I/II/III rész · teherlap · egyéb önálló ingatlan</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-05-foldugyi-igazgatas.html">
+        <span class="no">05</span>
+        <span class="body">
+          <span class="ttl">A földügyi igazgatás szervezeti felépítése és hatósági feladatai</span>
+          <span class="kw">KTM + AM · három szint · kettős minőség · reál vs. perszonál fólium · záradékolás · hibajavítás korlátai</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-06-telekalakitas.html">
+        <span class="no">06</span>
+        <span class="body">
+          <span class="ttl">Földrészlethatár változásával összefüggő ingatlan-nyilvántartási célú földmérési munkák</span>
+          <span class="kw">4 típus · egyesített eljárás · 1 év · úszótelek +1 m · nyél 50/3 m · Étv–OTÉK–HÉSZ · 10%</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-07-foldreszleten-beluli-valtozasok.html">
+        <span class="no">07</span>
+        <span class="body">
+          <span class="ttl">Földrészleten belüli adatok változásával összefüggő ingatlan-nyilvántartási célú és nem ingatlan-nyilvántartási célú földmérési munkák</span>
+          <span class="kw">5 m² tartozék · 1:100 · erkély nem számít · 400 m² · 0,1/0,2/0,3 m · „átvezetésre nem használható&quot;</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-08-kisajatitas.html">
+        <span class="no">08</span>
+        <span class="body">
+          <span class="ttl">A kisajátítási eljárás. A kisajátítás fajtái. A kisajátítási terv formái és munkarészei</span>
+          <span class="kw">4 konjunktív feltétel · tehermentes · 75 nap · 15 nap · kettős vizsgálatú terv · 2 év</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-09-tematikus-kartografia.html">
+        <span class="no">09</span>
+        <span class="body">
+          <span class="ttl">A tematikus kartográfia ábrázolási módszerei. Alkalmazási lehetőségek és korlátok</span>
+          <span class="kw">7 módszer · folyamatos vs. fokozatos · abszolút vs. fajlagos · daszimetrikus · gradiens</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-10-gis-projekt.html">
+        <span class="no">10</span>
+        <span class="body">
+          <span class="ttl">A GIS projekt megvalósításának főbb lépései és azok részletei</span>
+          <span class="kw">előtanulmány · benchmark vs. pilot · kvalitatív/kvantitatív · adatbázis = legnagyobb költség · 3–5. év</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-11-gis-alkalmazasi-szintek.html">
+        <span class="no">11</span>
+        <span class="body">
+          <span class="ttl">A térinformatikai alkalmazások öt szintje, példák az alkalmazási lehetőségekre és eljárásokra</span>
+          <span class="kw">GIS-piramis · buffer/overlay/hálózat · 5–10% · adat → információ · adatbázis-élettartam</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-12-modellezes.html">
+        <span class="no">12</span>
+        <span class="body">
+          <span class="ttl">A valós világ térinformatikai modellezésének folyamata és problémái. Fogalmak, a GIS fő alkotóelemei</span>
+          <span class="kw">adat vs. információ · 6 alkotóelem · 1:10:100:1000 · entitás–objektum–egyed · 4 probléma</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-13-elemzesi-modszerek.html">
+        <span class="no">13</span>
+        <span class="body">
+          <span class="ttl">Térinformatikai elemzési módszerek raszteres és vektoros fedvényeken</span>
+          <span class="kw">buffer · UNION/INTERSECT/IDENTITY · sliver · Thiessen · impedancia · IDW/Kriging · Manhattan vs. királynő</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-14-muholdas-rendszerek.html">
+        <span class="no">14</span>
+        <span class="body">
+          <span class="ttl">Az erőforrás-kutató műholdas felvevőrendszerek jellemzése (Sentinel, LANDSAT földmegfigyelési programok)</span>
+          <span class="kw">passzív/aktív · légköri ablak · reflektancia · 4 felbontás · 64/256 · 13 sáv · 10 m · 290 km · 10 nap</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-15-digitalis-kepelemzes.html">
+        <span class="no">15</span>
+        <span class="body">
+          <span class="ttl">Digitális képelemzés: tematikus osztályozási módszerek, pixel- és szegmens-alapú megközelítés. Vegetációs indexek</span>
+          <span class="kw">ISODATA · tanulóterület · MINDIST vs. NN · region growing/splitting · NDVI = (NIR−RED)/(NIR+RED)</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-16-tavezekeles-corine-mepar.html">
+        <span class="no">16</span>
+        <span class="body">
+          <span class="ttl">A távérzékelés alkalmazása, különös tekintettel a mezőgazdaságra. A CORINE Land Cover és a MePAR</span>
+          <span class="kw">USLE · CLC50 4 ha / 50 m · 44 osztály · fizikai blokk · MADOP · HMKÁ 12% · VINGIS</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-17-gnss-rendszerek.html">
+        <span class="no">17</span>
+        <span class="body">
+          <span class="ttl">A GNSS alaprendszerek és a fontosabb kiegészítő rendszerek, felépítésük és kialakulásuk története</span>
+          <span class="kw">PNT · SA 2000 · 6/55° · 64,8° · GTRF · GBAS vs. SBAS · NTRIP · EGNOS 6 mp</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-18-gnss-jelek-kod-fazismeres.html">
+        <span class="no">18</span>
+        <span class="body">
+          <span class="ttl">A GNSS műholdak által sugárzott jelek felépítése. Helymeghatározás kódméréssel és fázisméréssel</span>
+          <span class="kw">BPSK/QPSK/8-PSK · PRN · R = ρ + c·δ · 4 műhold · N ambiguitás · SD/DD/TD · float vs. fix</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-19-gnss-hibaforrasok.html">
+        <span class="no">19</span>
+        <span class="body">
+          <span class="ttl">A műholdas helymeghatározás hibaforrásai, a hibák kiküszöbölésének lehetőségei</span>
+          <span class="kw">4 műhold · 0,1 ns · IGS precíz pálya · 40,3/f²·TEC · Klobuchar 50% · 90/10% · λ/4 · ARP/ANTEX · PLL</span>
+        </span>
+      </a>
+      <a class="tile" href="adatgyujtes-20-gnss-imu-kalman.html">
+        <span class="no">20</span>
+        <span class="body">
+          <span class="ttl">A GNSS mérések kiegészítése inerciális mérésekkel. A Kálmán-szűrés alkalmazása az adatok együttes feldolgozásakor</span>
+          <span class="kw">MEMS · Coriolis · kettős integrálás · t² · 9,81 m/s² · 7,292·10⁻⁵ rad/s · Kálmán · 9 elemű állapotvektor · tilt</span>
+        </span>
+      </a>
+  </div>
+
+  <h2 class="sec">Geoinformatikai alkalmazások</h2>
+  <div class="grid sub2">
+      <a class="tile" href="alkalmazasok-01-gnss-hibaforrasok.html">
+        <span class="no">01</span>
+        <span class="body">
+          <span class="ttl">A műholdas helymeghatározás hibaforrásai, a különféle hibák kiküszöbölésének lehetőségei</span>
+          <span class="kw">4 műhold · 0,1 ns · IGS precíz pálya · 40,3/f²·TEC · Klobuchar 50% · 90/10% · λ/4 · ARP/ANTEX · PLL</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-02-gnss-imu-kalman.html">
+        <span class="no">02</span>
+        <span class="body">
+          <span class="ttl">A GNSS mérések kiegészítése inerciális mérésekkel. A Kálmán-szűrés alkalmazása az adatok együttes feldolgozásakor</span>
+          <span class="kw">MEMS · Coriolis · kettős integrálás · t² · 9,81 m/s² · 7,292·10⁻⁵ rad/s · Kálmán · 9 elemű állapotvektor · tilt</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-03-magassagi-alappontsurites.html">
+        <span class="no">03</span>
+        <span class="body">
+          <span class="ttl">A magassági alappontsűrítés tervezési, mérési és számítási folyamata</span>
+          <span class="kw">geoid · K = Σg·Δh · H = h − N · −0,6747 m · 40 főalappont · HEEH · p = 1/L · 15·√L mm</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-04-vetuletek.html">
+        <span class="no">04</span>
+        <span class="body">
+          <span class="ttl">Vetületek alap- és képfelületei, vetületi torzulások és redukciók. A geodéziai vetületekkel szemben támasztott követelmények</span>
+          <span class="kw">kettős vetítés · Tissot · m = ds′/ds · a = b = m, ω = 0 · m₀ = 0,99993 · μ · ív-húr · 26 cm/km</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-05-magyar-vetuletek-eov.html">
+        <span class="no">05</span>
+        <span class="body">
+          <span class="ttl">Magyarország nemzeti és nemzetközi vetületei. Részletesen: az Egységes Országos Vetület és szelvényhálózata</span>
+          <span class="kw">127 km · 90 km · IUGG67 · Szőlőhegy · m₀ = 0,99993 · −7/+26/+23 cm/km · Y+650e, X+200e · 48×32 km</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-06-etrs89-hd72-transzformacio.html">
+        <span class="no">06</span>
+        <span class="body">
+          <span class="ttl">Transzformációs megoldások ETRS89 koordináták HD72 rendszerbe történő átszámítására</span>
+          <span class="kw">ETRS89 → HD72 · Helmert 4 / affin 6 · Molodenszkij 3 · Bursa-Wolf 7 · ~0,5 m · 2 × 2 km rács · VITEL · HGEO2000</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-07-ismetelt-meresek-kiegyenlitese.html">
+        <span class="no">07</span>
+        <span class="body">
+          <span class="ttl">Egy mennyiségre vonatkozó ismételt mérések kiegyenlítése. A kiegyenlítés célja, feladata, hibaterjedés. Megbízhatósági mérőszámok</span>
+          <span class="kw">f = n − 1 · [vv] → min · x = [L]/n · μ₀/√n · p = μ₀²/μ² · [pv] = 0 · hibaellipszis · ρ″ = 206 265″</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-08-legkisebb-negyzetek-csoportok.html">
+        <span class="no">08</span>
+        <span class="body">
+          <span class="ttl">A legkisebb négyzetek elve. A főbb kiegyenlítési csoportok átfogó ismertetése</span>
+          <span class="kw">vᵀPv = min · korreláta · v = Ax + l · Bv + d = 0 · Cx + w = 0 · Ax + Bv + l = 0</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-09-kozvetett-meresek-kiegyenlitese.html">
+        <span class="no">09</span>
+        <span class="body">
+          <span class="ttl">Közvetett mérések kiegyenlítésének menete, fontosabb fogalmai és összefüggései, pontossági mérőszámai</span>
+          <span class="kw">f = n − r · v = Ax + l · vᵀPv = min · N = AᵀPA · x = −N⁻¹n · μ₀ = ±√(vᵀPv/(n−r)) · Cx = μ₀²N⁻¹</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-10-felteteles-meresek-kiegyenlitese.html">
+        <span class="no">10</span>
+        <span class="body">
+          <span class="ttl">Közvetlen (feltételes) mérések kiegyenlítésének menete, fontosabb fogalmai és összefüggései, pontossági mérőszámai</span>
+          <span class="kw">Bv + l = 0 · Φ = vᵀPv − 2kᵀ(Bv+l) · v = QBᵀk · k = −(BQBᵀ)⁻¹l · Q_UU = Q_LL − Q_vv</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-11-potencial-nehezsegi-erroter.html">
+        <span class="no">11</span>
+        <span class="body">
+          <span class="ttl">Potenciál és nehézségi gyorsulás. A Föld valódi és normál nehézségi erőtere</span>
+          <span class="kw">U = E/m · ΔU = −4πGρ · ΔW = −4πGρ + 2ω² · Φ = ½ω²(x²+y²) · −0,3086 mGal/m · h = H + N · T = W − U · ξ, η · Δg</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-12-nehezsegi-eroter-merese.html">
+        <span class="no">12</span>
+        <span class="body">
+          <span class="ttl">A nehézségi erőtér mérése, meghatározásának módszerei</span>
+          <span class="kw">T = 2π√(l/g) · 1 Gal = 1 cm/s² · drift · Eötvös-inga · SLR · GRACE 200 km · GOCE 250 km / ~100 km</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-13-vonatkoztatasi-rendszerek.html">
+        <span class="no">13</span>
+        <span class="body">
+          <span class="ttl">A felsőgeodézia vonatkoztatási- és koordináta-rendszerei. Vonatkoztatási ellipszoidok meghatározása, elhelyezése, tájékozása</span>
+          <span class="kw">7,2° · fokmérés · M és N · Listing 1873 · Bessel/Kraszovszkij/WGS84 · Laplace-pont · Szőlőhegy · ITRF epocha · ETRS89</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-14-magassagfogalmak.html">
+        <span class="no">14</span>
+        <span class="body">
+          <span class="ttl">A geodézia magasságfogalmai</span>
+          <span class="kw">útvonalfüggés · K = Σg·Δh · K/ḡ · K/γ₄₅ · K/γ_m · kvázigeoid · ζ · 25 mm · −0,6747 m</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-15-mozgasvizsgalatok.html">
+        <span class="no">15</span>
+        <span class="body">
+          <span class="ttl">Mozgásvizsgálatok klasszikus geodéziai és egyéb módszerei. Az eredmények megjelenítése, értelmezése, a statisztikai próbák elve</span>
+          <span class="kw">epocha · ordinátamérés · előmetszés · hidrosztatikai szintezés · inklinométer · H₀/H₁ · u_p = 1,96 · f = k₁+k₂−2</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-16-vizszintes-halozatok.html">
+        <span class="no">16</span>
+        <span class="body">
+          <span class="ttl">Mérnökgeodéziai vízszintes hálózatok. Beillesztett és szabad hálózatok. Bekapcsolás az országos hálózatba</span>
+          <span class="kw">vegyes hálózat · D_v = D_f·sin ζ · −D_v·H_k/R · −7 cm/km · 1:1 szabad hálózat · kerethiba · Helmert 4 paraméter</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-17-magassagi-halozatok.html">
+        <span class="no">17</span>
+        <span class="body">
+          <span class="ttl">Mérnökgeodéziai magassági hálózatok. A felsőrendű szintezés szabályos hibái és kiküszöbölésük. Bekapcsolás az országos hálózatba</span>
+          <span class="kw">zárt poligon · invárléc · kollimáció · talpponti hiba · HEEH · refrakció 30–40 m / 0,5 m · degradálás</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-18-kozmuvek.html">
+        <span class="no">18</span>
+        <span class="body">
+          <span class="ttl">Közművek felmérése és nyilvántartása. A közműnyilvántartás kialakulása és helyzete. A közműkutatás módszerei</span>
+          <span class="kw">3/1979. ÉVM · EOTR · E-közmű · közműrózsa · kvázi EOV · BEVET · galvanikus csipesz · szonda · GPR hiperbola</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-19-epuleten-beluli-magassagi-halozatok.html">
+        <span class="no">19</span>
+        <span class="body">
+          <span class="ttl">Épületen belüli magassági hálózatok. A magasságátvitel, a hidrosztatikai szintezés elve, szabályos hibái és kiküszöbölésük</span>
+          <span class="kw">30 m / 50 m · 98 N feszítősúly · α = 0,0000117 · p = p₀ + ρgh · 0,001 mm · max. 10–15 cm · oda-vissza edénycserével</span>
+        </span>
+      </a>
+      <a class="tile" href="alkalmazasok-20-regressziszamitas.html">
+        <span class="no">20</span>
+        <span class="body">
+          <span class="ttl">Regressziószámítás mérnökgeodéziai alkalmazásai. Kiegyenlítő egyenes, kör, sík számítása</span>
+          <span class="kw">v = Ax + l · m = ΣΔxΔy/ΣΔx² · z₀ = ½(r²−x₀²−y₀²) · r = √(2z₀+x₀²+y₀²) · v = ax+by+d−z</span>
+        </span>
+      </a>
+  </div>
+
+  <footer class="f">Minden lap önállóan működik, internet nélkül is — a képek és a formázás bele van ágyazva a fájlba.</footer>
+</div>
+</body>
+</html>
