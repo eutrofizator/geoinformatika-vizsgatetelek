@@ -72,7 +72,7 @@ li{margin:3px 0}
 /* számozott adatblokkok */
 .tblock{display:flex;gap:10px;align-items:flex-start;background:var(--paper2);border:1px solid var(--line);padding:12px 13px}
 .tblock .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;font-family:"Bahnschrift","Arial Narrow",sans-serif}
-.tblock b{display:block;font-size:14px;letter-spacing:.03em;margin-bottom:2px}
+.tblock>div:last-child>b:first-child{display:block;font-size:14px;letter-spacing:.03em;margin-bottom:2px}
 /* lépéssor */
 .steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
 @media(max-width:900px){.steps{grid-template-columns:1fr}}
@@ -181,13 +181,10 @@ footer.f{margin-top:44px;border-top:1px solid var(--rule);padding-top:14px;font-
     <div class="stats">
       <div class="stat"><b>40</b><span>tétel</span></div>
       <div class="stat"><b>2</b><span>tárgy</span></div>
-      <div class="stat"><b>38</b><span>egyedi anyag</span></div>
+      <div class="stat"><b>40</b><span>egyedi anyag</span></div>
     </div>
   </div>
 
-  <div class="note-box">
-    <b>Az Alkalmazások 1. és 2. tétele szó szerint azonos az Adatgyűjtés 19. és 20. tételével</b> — ha az egyiket tudod, a másik is megvan. Ezért 40 lap, de 38 különböző anyag.
-  </div>
 
   <h2 class="sec">Geoinformatikai adatgyűjtés</h2>
   <div class="grid">
@@ -335,18 +332,18 @@ footer.f{margin-top:44px;border-top:1px solid var(--rule);padding-top:14px;font-
 
   <h2 class="sec">Geoinformatikai alkalmazások</h2>
   <div class="grid sub2">
-      <a class="tile" href="alkalmazasok-01-gnss-hibaforrasok.html">
+      <a class="tile" href="alkalmazasok-01-gnss-alappontsurites.html">
         <span class="no">01</span>
         <span class="body">
-          <span class="ttl">A műholdas helymeghatározás hibaforrásai, a különféle hibák kiküszöbölésének lehetőségei</span>
-          <span class="kw">4 műhold · 0,1 ns · IGS precíz pálya · 40,3/f²·TEC · Klobuchar 50% · 90/10% · λ/4 · ARP/ANTEX · PLL</span>
+          <span class="ttl">A GNSS-technikán alapuló alappontsűrítés tervezési, mérési és számítási folyamata</span>
+          <span class="kw">PNT · ITRF · R = ρ + c·δ · OGPSH-91 · 1153 pont · SD/DD/TD · float → fix · ±(5 mm + 1 ppm) · mérési ütemterv · 7 paraméter</span>
         </span>
       </a>
-      <a class="tile" href="alkalmazasok-02-gnss-imu-kalman.html">
+      <a class="tile" href="alkalmazasok-02-vizszintes-alappontsurites.html">
         <span class="no">02</span>
         <span class="body">
-          <span class="ttl">A GNSS mérések kiegészítése inerciális mérésekkel. A Kálmán-szűrés alkalmazása az adatok együttes feldolgozásakor</span>
-          <span class="kw">MEMS · Coriolis · kettős integrálás · t² · 9,81 m/s² · 7,292·10⁻⁵ rad/s · Kálmán · 9 elemű állapotvektor · tilt</span>
+          <span class="ttl">Az irány- és távmérésen alapuló vízszintes alappontsűrítés tervezési, mérési és számítási folyamata</span>
+          <span class="kw">hat munkaszakasz · forduló · 4″ · redukciólánc · R = 6 378 000 m · m₀ = 0,99993 · hibaellipszis · Ferrero · EOVA/HD72</span>
         </span>
       </a>
       <a class="tile" href="alkalmazasok-03-magassagi-alappontsurites.html">

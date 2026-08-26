@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>2. tétel — Vízszintes alappontsűrítés</title>
+<style>
+:root{
+  --paper:#EDF0EF; --paper2:#F7F9F8; --ink:#132229; --ink2:#3B4E57;
+  --line:#A8B8BC; --line2:#CBD6D8;
+  --red:#B31E38; --blue:#1E5F86; --ochre:#9A741B; --green:#2C6B50;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; padding:0 0 60px;
+  background:var(--paper);
+  background-image:
+    linear-gradient(var(--line2) .5px,transparent .5px),
+    linear-gradient(90deg,var(--line2) .5px,transparent .5px);
+  background-size:18px 18px;
+  color:var(--ink);
+  font-family:"Charter","Bitstream Charter","Iowan Old Style",Georgia,serif;
+  font-size:15px; line-height:1.55;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3,.disp,.eyebrow,.tag,th,.num-badge,.tblock b{
+  font-family:"Bahnschrift","DIN Alternate","DIN Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  font-stretch:condensed;
+}
+/* ---------- fejléc ---------- */
+header{
+  margin:24px 0 26px; background:var(--ink); color:#E7EDEE;
+  border:1px solid var(--ink); position:relative; overflow:hidden;
+}
+header .bar{display:flex;align-items:stretch;flex-wrap:wrap}
+header .no{
+  background:var(--red); color:#fff; padding:14px 18px; min-width:92px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+header .no .k{font-size:11px;letter-spacing:.18em;opacity:.85}
+header .no .v{font-size:40px;line-height:1;font-weight:700;font-family:"Bahnschrift","DIN Alternate","Arial Narrow",sans-serif}
+header .t{padding:12px 20px;flex:1 1 320px}
+header .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8FB4C4}
+header h1{margin:2px 0 0;font-size:26px;line-height:1.15;font-weight:600;letter-spacing:.01em}
+/* ---------- szekciók ---------- */
+section{margin:0 0 26px;break-inside:avoid}
+h2{
+  display:flex;align-items:baseline;gap:12px;
+  margin:0 0 12px;font-size:19px;font-weight:600;letter-spacing:.02em;
+  border-bottom:2px solid var(--ink);padding-bottom:6px;
+}
+h2 .num-badge{
+  font-size:12px;letter-spacing:.12em;background:var(--ink);color:#fff;
+  padding:3px 8px;border-radius:1px;flex:none;
+}
+h3{margin:0 0 6px;font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink2)}
+.card{background:var(--paper2);border:1px solid var(--line);padding:14px 16px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.def{border-left:5px solid var(--red);background:var(--paper2);padding:14px 16px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.def .lead{font-size:16.5px}
+b,strong{color:var(--ink)}
+.hl{background:linear-gradient(transparent 58%,#F2D9A8 58%);padding:0 1px}
+ul{margin:6px 0;padding-left:18px}
+li{margin:3px 0}
+.small{font-size:13px;color:var(--ink2)}
+/* számozott adatblokkok */
+.tblock{display:flex;gap:10px;align-items:flex-start;background:var(--paper2);border:1px solid var(--line);padding:12px 13px}
+.tblock .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;font-family:"Bahnschrift","Arial Narrow",sans-serif}
+.tblock>div:last-child>b:first-child{display:block;font-size:14px;letter-spacing:.03em;margin-bottom:2px}
+/* lépéssor */
+.steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+.step{background:var(--paper2);border:1px solid var(--line);border-top:4px solid var(--blue);padding:12px 13px;position:relative}
+.step .lab{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:11px;letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+.step h4{margin:2px 0 6px;font-size:14.5px;font-family:"Bahnschrift","Arial Narrow",sans-serif;letter-spacing:.02em}
+/* képlet */
+.eq{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--ochre);
+  padding:12px 14px;margin:10px 0;overflow-x:auto;
+  font-family:"Cambria Math","Latin Modern Math",Cambria,Georgia,serif;
+  font-size:17px;text-align:center;
+}
+.eq .cap{display:block;font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);text-align:left;margin-bottom:8px}
+i.v{font-style:italic}
+sub{font-size:.7em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:-0.55em;text-align:center;margin:0 .18em}
+.frac>span{padding:0 .4em}
+.frac>span:first-child{border-bottom:1.4px solid currentColor;padding-bottom:2px}
+.frac>span:last-child{padding-top:2px}
+.frac.sm{font-size:.86em}
+/* táblázat */
+table{width:100%;border-collapse:collapse;background:var(--paper2);font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--ink);color:#fff;font-weight:600;letter-spacing:.05em;font-size:12px;text-transform:uppercase}
+tbody tr:nth-child(even){background:#fff}
+/* jelölők */
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:2px 7px;border:1px solid currentColor;vertical-align:2px}
+.tag.plus{color:var(--green)}
+.tag.warn{color:var(--red)}
+.note{border:1px dashed var(--green);background:#F1F6F3;padding:11px 14px;font-size:13.5px;color:#1F4A38}
+.note b{color:var(--green)}
+.warn{border:1px solid var(--red);background:#FBF1F3;padding:11px 14px;font-size:13.5px}
+.warn b{color:var(--red)}
+svg{display:block;max-width:100%;height:auto;margin:0 auto}
+figure{margin:0}
+figcaption{font-size:12px;color:var(--ink2);text-align:center;margin-top:6px;font-style:italic}
+/* pecsét / lábléc */
+footer{
+  margin-top:30px;border:1px solid var(--ink);background:var(--paper2);
+  display:grid;grid-template-columns:1.6fr 1fr 1fr;font-size:12px;
+}
+@media(max-width:700px){footer{grid-template-columns:1fr}}
+footer div{padding:10px 14px;border-right:1px solid var(--line)}
+footer div:last-child{border-right:0}
+footer .k{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);display:block}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  section,figure,table,.card{break-inside:avoid}
+  header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* --- bővített elemek --- */
+.ex{border:1px solid var(--blue);background:#EFF4F8;padding:12px 15px;margin:10px 0;font-size:13.5px}
+.ex b{color:var(--blue)}
+.ex .lab{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:4px}
+.gloss{background:var(--paper2);border:1px solid var(--line);padding:0;font-size:13.5px}
+.gloss dl{margin:0;display:grid;grid-template-columns:auto 1fr}
+@media(max-width:700px){.gloss dl{grid-template-columns:1fr}}
+.gloss dt{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-weight:600;padding:8px 12px;border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);white-space:nowrap;background:#fff}
+.gloss dd{margin:0;padding:8px 12px;border-bottom:1px solid var(--line2)}
+.qa{border-left:5px solid var(--ink);background:var(--paper2);padding:4px 0;margin:10px 0}
+.qa .q{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-weight:600;padding:8px 14px 2px;font-size:14px}
+.qa .a{padding:0 14px 10px;font-size:13.5px}
+.qa .q:before{content:"K:";color:var(--red);margin-right:6px}
+.qa .a:before{content:"V:";color:var(--green);font-family:"Bahnschrift","Arial Narrow",sans-serif;font-weight:600;margin-right:6px}
+.two-col{column-count:2;column-gap:22px}
+@media(max-width:760px){.two-col{column-count:1}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:0;font-size:13.5px;border:1px solid var(--line)}
+.kv>div{padding:7px 11px;border-bottom:1px solid var(--line2);background:var(--paper2)}
+.kv>div:nth-child(odd){background:#fff;font-family:"Cascadia Mono","SF Mono",Consolas,monospace;white-space:nowrap;border-right:1px solid var(--line2)}
+
+
+.pngbox{border:1px solid var(--line);background:var(--paper2);padding:14px}
+.pngbox img{display:block;width:100%;max-width:820px;margin:0 auto;border:1px solid var(--line2);background:#fff}
+.pngbox .cap{font-size:12.5px;color:var(--ink2);margin:0 0 10px}
+
+/* ---------- lapnavigáció (2026. évi kiegészítés) ---------- */
+.pagenav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  border:1px solid var(--line);background:var(--paper2);padding:8px 10px;margin:20px 0 0;
+  font-family:"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;font-size:12px}
+.pagenav.bottom{margin:22px 0 0}
+.pagenav a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);
+  border:1px solid var(--line2);background:#fff;padding:5px 9px;letter-spacing:.04em}
+.pagenav a:hover{border-color:var(--red);color:var(--red)}
+.pagenav a.home{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pagenav a.home:hover{background:var(--red);border-color:var(--red);color:#fff}
+.pagenav .spacer{flex:1 1 auto}
+.pagenav .where{color:var(--ink2);letter-spacing:.12em;text-transform:uppercase;font-size:10.5px}
+@media(max-width:640px){.pagenav .where{width:100%;order:-1}}
+@media print{.pagenav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="pagenav"><a class="home" href="index.html">&#8962; Tételsor</a><span class="where">Geoinformatikai alkalmazások · 2. tétel</span><span class="spacer"></span><a href="alkalmazasok-01-gnss-alappontsurites.html" rel="prev">&#8592; 1. tétel — GNSS-alappontsűrítés</a><a href="alkalmazasok-03-magassagi-alappontsurites.html" rel="next">3. tétel — Magassági alappontsűrítés &#8594;</a></nav>
+<header>
+  <div class="bar">
+    <div class="no"><span class="k">TÉTEL</span><span class="v">02</span></div>
+    <div class="t">
+      <div class="eyebrow">Geoinformatikai alkalmazások · Alappontsűrítés, hálózatok</div>
+      <h1>Az irány- és távmérésen alapuló vízszintes<br>alappontsűrítés tervezési, mérési és számítási folyamata</h1>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="def">
+    <div class="lead"><b>Kimondandó első mondat.</b> A vízszintes értelmű alappontmeghatározás <b>hat, szigorúan egymásra épülő munkaszakaszból</b> áll: irodai előkészítés → helyszíni előkészítés → állandósítás → mérés → számítás → vizsgálat. Minden szakasz terméke egy <b>munkarész</b>, és a szakma lényege éppen az, hogy ezek a munkarészek <b class="hl">ellenőrizhetővé és megismételhetővé</b> teszik a munkát — a végeredmény nem csak koordináta, hanem dokumentált, minősített koordináta.</div>
+  </div>
+</section>
+
+<!-- ============ 1. A MUNKAFOLYAMAT ============ -->
+<section>
+  <h2><span class="num-badge">1</span> A munkafolyamat és a technológiát meghatározó tényezők</h2>
+
+  <div class="steps">
+    <div class="step"><div class="lab">1. szakasz</div><h4>Irodai előkészítés</h4><p class="small" style="margin:0">Adatgyűjtés, koordináta-jegyzék, meghatározási terv, ponthelyek tervezése.</p></div>
+    <div class="step"><div class="lab">2. szakasz</div><h4>Helyszíni előkészítés</h4><p class="small" style="margin:0">Adott pontok szemlélése, az új pontok kitűzése.</p></div>
+    <div class="step"><div class="lab">3. szakasz</div><h4>Építés, állandósítás</h4><p class="small" style="margin:0">Ideiglenes pontjelek, majd a végleges pontjelölés.</p></div>
+    <div class="step"><div class="lab">4. szakasz</div><h4>Mérés</h4><p class="small" style="margin:0">Iránymérés, távmérés, redukciók, külpontosság.</p></div>
+    <div class="step"><div class="lab">5. szakasz</div><h4>Számítás</h4><p class="small" style="margin:0">Pontonként vagy együttes kiegyenlítéssel.</p></div>
+    <div class="step"><div class="lab">6. szakasz</div><h4>Vizsgálat</h4><p class="small" style="margin:0">Önellenőrzés, belső és külső vizsgálat.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Mi határozza meg a választott technológiát?</h3>
+    <div class="grid g2" style="gap:10px">
+      <div class="tblock"><div class="n">1</div><div><b>A meghatározandó pontok száma</b> Egy-két új pontnál a folyamat leegyszerűsödik, egyes előírások vesztenek jelentőségükből. <b>Nagytömegű pontsűrítésnél</b> (negyedrendű rajonok, városok felmérését megelőző felmérési alappontsűrítés) a munkaszervezés kulcskérdés.</div></div>
+      <div class="tblock"><div class="n">2</div><div><b>A pontok rendűsége</b> Itt <b>negyedrendű</b> vagy <b>felmérési</b> alappontról van szó; az ötödrendű és a felmérési alappontok között lényegében nem teszünk különbséget.</div></div>
+      <div class="tblock"><div class="n">3</div><div><b>A magasság szükségessége</b> Vízszintes alappontnál a vízszintes koordináták meghatározása a cél, de szükség lehet a pont <b>magasságára</b> is (trigonometriai magasságmérés a mérőállomással egyidejűleg).</div></div>
+      <div class="tblock"><div class="n">4</div><div><b>A technikai környezet</b> A távmérők megjelenése a <b>vegyes hálózatokat</b>, a számítógépek megjelenése az <b>együttes kiegyenlítést</b>, a GPS-technika pedig újabb technológiai váltást hozott.</div></div>
+      <div class="tblock"><div class="n">5</div><div><b>A gazdasági-társadalmi környezet</b> Társadalmi igények, pénzügyi feltételek, jogi szabályozás, ösztönzési rendszer.</div></div>
+      <div class="tblock"><div class="n">6</div><div><b>Az irodai előkészítés célja</b> Összegyűjteni minden műszaki adatot és dokumentumot, előkészíteni a munkarészeket, és <b>előzetesen megtervezni az új pontok helyét</b>.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. IRODAI ELŐKÉSZÍTÉS ============ -->
+<section>
+  <h2><span class="num-badge">2</span> Az irodai előkészítés munkaszakasza</h2>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Adatgyűjtés</h3>
+      <p style="margin-top:0">Az adatgyűjtést a központi adattárban vagy az illetékes megyei, illetve körzeti földhivatalban végezzük. A meghatározandó új pontokkal <b>azonos vagy magasabb rendű</b> alappontok adatait szerezzük be papíron vagy elektronikusan:</p>
+      <ul>
+        <li>a felsőrendű és negyedrendű vízszintes alappontok és <b>iránypontok pontleírása</b> — számsorrendben összefűzve;</li>
+        <li>a <b>magassági alappontok</b> pontleírása, ha magassági meghatározás is feladat;</li>
+        <li>a felsőrendű alappontok <b>törzskönyvi lapjai</b>;</li>
+        <li>az eddigi pontsűrítések <b>meghatározási tervei</b>;</li>
+        <li>a munkaterületet tartalmazó <b>topográfiai térképek</b> — a ponthelyek tervezéséhez és a terepi tájékozódáshoz.</li>
+      </ul>
+      <p class="small" style="margin-bottom:0">A felsőrendű hálózat minden pontjáról <b>9 törzslapból álló törzskönyv</b> készül: a pont földrajzi környezete, megközelíthetősége, története, a látható irányok, az állandósítás módja és a pontleírás. <b>Magaspontoknál</b> — nemcsak felsőrendűnél, hanem negyedrendűnél is — készül olyan törzslap, ami az <b>őrhálózat</b> adatait tartalmazza.</p>
+    </div>
+    <div class="card">
+      <h3>Koordináta-jegyzék előkészítése</h3>
+      <p style="margin-top:0">A koordináta-jegyzék két fő részből áll: a <b>felhasznált (adott) alappontok</b> jegyzékéből — ezt <b>munka-koordinátajegyzéknek</b> nevezzük — és az <b>új pontok</b> jegyzékéből.</p>
+      <p>A csoportosítás rendje:</p>
+      <ul>
+        <li>először <b>vetületi rendszerek</b> szerint különítjük el a pontokat, ha a munkaterületen több vetületbe is át kell számítani;</li>
+        <li>ezután <b>vízszintes / magassági</b> alappont szerint;</li>
+        <li>azon belül <b>rendűség</b> szerint;</li>
+        <li>végül <b>növekvő pontszám</b> szerint.</li>
+      </ul>
+      <p style="margin-bottom:0">A pontszám után a pont <b>jellegét</b>, koordinátáit és magasságát tüntetjük fel. Fontos megjelölni, hogy a magasság <b>mire vonatkozik</b> (kő, torony, műszerasztal, gúlafő). Egy pontszámot követően többféle koordináta is szerepelhet.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Pontvázlat és meghatározási terv</h3>
+    <table style="margin-top:8px">
+      <thead><tr><th style="width:26%">Munka típusa</th><th style="width:30%">A munkarész neve</th><th>Méretarány, szelvényezés</th></tr></thead>
+      <tbody>
+        <tr><td><b>Negyedrendű pontsűrítés</b></td><td>Alapvázlat (az adatgyűjtés eredménye) és <b>Meghatározási terv</b></td><td>1:25 000, EOTR szelvényezés — az alappontokat rendűségnek, jellegnek megfelelő jelkulccsal kirajzolva</td></tr>
+        <tr><td><b>Ötödrendű pontsűrítés</b></td><td>Kitűzési vázlat – Meghatározási terv</td><td>alkalmas méretarányban</td></tr>
+        <tr><td><b>Felmérési alappontsűrítés (sokszögeléssel)</b></td><td>Sokszögelési kitűzési és számítási vázlat</td><td>alkalmas méretarányban, az EOTR 1:4000-es szelvényháló kirajzolásával</td></tr>
+        <tr><td><b>Ma, hálózatos kiegyenlítésnél</b></td><td><b>Meghatározási vázlat</b> (ajánlott cím)</td><td>a felmérési alappontokat is hálózatban, kiegyenlítéssel határozzuk meg</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-bottom:0">A fenti vázlatok <b>csak a vízszintes értelmű mérésekre</b> vonatkoznak; a magassági meghatározásról külön vázlat készül. A vázlat <b>északra tájolt</b>, a feliratok kelet–nyugati irányúak.</p>
+  </div>
+
+  <figure style="margin-top:16px">
+    <svg viewBox="0 0 680 250" role="img" aria-label="A meghatározási terv jelölései pontonkénti számításnál">
+      <g font-family="Georgia">
+      <text x="20" y="18" font-size="10.5" fill="#132229" font-weight="bold">A MEGHATÁROZÁSI TERV JELÖLÉSEI — PONTONKÉNTI SZÁMÍTÁSNÁL</text>
+      <!-- a) tajekozo -->
+      <text x="24" y="44" font-size="10.5" fill="#B31E38" font-weight="bold">a) tájékozó irány</text>
+      <circle cx="40" cy="70" r="6" fill="none" stroke="#132229" stroke-width="2"/>
+      <circle cx="150" cy="70" r="6" fill="none" stroke="#132229" stroke-width="2"/>
+      <line x1="46" y1="70" x2="140" y2="70" stroke="#132229" stroke-width="1.6" marker-end="url(#a2)"/>
+      <text x="24" y="94" font-size="9.5" fill="#3B4E57">adott pontról adott pontra</text>
+      <!-- b) kulso -->
+      <text x="204" y="44" font-size="10.5" fill="#B31E38" font-weight="bold">b) külső (előmetsző) irány</text>
+      <circle cx="220" cy="70" r="6" fill="none" stroke="#132229" stroke-width="2"/>
+      <rect x="324" y="64" width="12" height="12" fill="#B31E38"/>
+      <line x1="226" y1="70" x2="318" y2="70" stroke="#132229" stroke-width="1.6" marker-end="url(#a2)"/>
+      <text x="204" y="94" font-size="9.5" fill="#3B4E57">adott pontról ÚJ pontra</text>
+      <!-- c) belso -->
+      <text x="424" y="44" font-size="10.5" fill="#B31E38" font-weight="bold">c) belső (hátrametsző) irány</text>
+      <rect x="434" y="64" width="12" height="12" fill="#B31E38"/>
+      <circle cx="550" cy="70" r="6" fill="none" stroke="#132229" stroke-width="2"/>
+      <line x1="448" y1="70" x2="542" y2="70" stroke="#132229" stroke-width="1.6" marker-end="url(#a2)"/>
+      <text x="424" y="94" font-size="9.5" fill="#3B4E57">ÚJ pontról adott pontra</text>
+      <!-- d) kulso-belso -->
+      <text x="24" y="140" font-size="10.5" fill="#B31E38" font-weight="bold">d) külső-belső irány</text>
+      <circle cx="40" cy="168" r="6" fill="none" stroke="#132229" stroke-width="2"/>
+      <rect x="144" y="162" width="12" height="12" fill="#B31E38"/>
+      <line x1="46" y1="163" x2="138" y2="163" stroke="#132229" stroke-width="1.6" marker-end="url(#a2)"/>
+      <line x1="150" y1="176" x2="50" y2="176" stroke="#132229" stroke-width="1.6" marker-end="url(#a2)"/>
+      <text x="24" y="196" font-size="9.5" fill="#3B4E57">oda-vissza mért irány adott és új pont között</text>
+      <!-- jelmagyarazat -->
+      <rect x="220" y="122" width="440" height="96" fill="#132229" fill-opacity=".05" stroke="#A8B8BC"/>
+      <text x="236" y="142" font-size="10.5" fill="#132229" font-weight="bold">JELMAGYARÁZAT</text>
+      <circle cx="248" cy="162" r="6" fill="none" stroke="#132229" stroke-width="2"/>
+      <text x="264" y="166" font-size="10" fill="#132229">adott pont</text>
+      <rect x="242" y="182" width="12" height="12" fill="#B31E38"/>
+      <text x="264" y="192" font-size="10" fill="#132229">új pont</text>
+      <line x1="400" y1="160" x2="470" y2="160" stroke="#132229" stroke-width="1.6" marker-end="url(#a2)"/>
+      <text x="480" y="164" font-size="10" fill="#132229">mért irány</text>
+      <line x1="400" y1="188" x2="470" y2="188" stroke="#1E5F86" stroke-width="2.6"/>
+      <text x="480" y="192" font-size="10" fill="#132229">mért távolság</text>
+      <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#132229"/></marker></defs>
+      </g>
+    </svg>
+    <figcaption>Ezek a jelölések <b>csak pontonkénti</b> számításnál használhatók. Együttes kiegyenlítésnél másik jelölésrendszer érvényes — <b>a kettő nem keverhető</b>.</figcaption>
+  </figure>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Az új pontok kitűzésének elvei</h3>
+    <div class="grid g3" style="gap:10px">
+      <div class="tblock"><div class="n">Á</div><div><b>Általános szempontok</b>
+        <ul style="margin-bottom:0">
+          <li>az alappont feleljen meg <b>céljának, rendeltetésének</b>;</li>
+          <li><b>fölös mérésekkel</b> legyen meghatározva;</li>
+          <li>a meghatározás <b>geometriája</b> jó legyen;</li>
+          <li>a közeli, szomszédos adott pontokhoz <b>csatlakozzon</b> a mérés;</li>
+          <li>a <b>tájékozó irányok hosszabbak</b> legyenek a meghatározó irányoknál;</li>
+          <li>a mérés legyen <b>gazdaságos</b>, a pont <b>fennmaradása</b> biztosított;</li>
+          <li>ne kerüljön veszélyes vagy tiltott helyre: árvédelmi töltés, katonai és bányaterület, műemléki és fokozottan védett terület, repülőtér közele, nagyon forgalmas hely. Út és vasút kisajátítási területére <b>engedély</b> kell.</li>
+        </ul></div></div>
+      <div class="tblock"><div class="n">IV</div><div><b>Negyedrendű pontnál</b>
+        <ul style="margin-bottom:0">
+          <li>a területi eloszlás <b>egyenletes</b> legyen;</li>
+          <li>a pontsűrűség feleljen meg az előírásoknak;</li>
+          <li>a <b>„jó meghatározás”</b> kiemelt szempont: jó geometria, összelátás a szomszéd ponttal, legalább <b>3–4 fölös mérés</b>, lehetőleg oda-vissza mért meghatározó irányok;</li>
+          <li>a <b>jelépítés</b> gazdaságosan megoldható legyen;</li>
+          <li>lehetőleg legyen alkalmas <b>fotogrammetriai illesztőpontnak</b> is;</li>
+          <li>a pontvédelem hosszú távra biztosított legyen.</li>
+        </ul></div></div>
+      <div class="tblock"><div class="n">V</div><div><b>Felmérési (ötödrendű) pontnál</b>
+        <ul style="margin-bottom:0">
+          <li>a <b>felmérés céljának</b> feleljen meg;</li>
+          <li>minél <b>gazdaságosabb</b> legyen a részletpontok meghatározása;</li>
+          <li>a pontról a legtöbb részletpont legyen bemérhető, minél <b>közelebb</b>;</li>
+          <li>lehetőleg ne legyen szükség <b>ideiglenes pontjelekre</b>;</li>
+          <li><b>központos műszerállás</b> legyen létesíthető.</li>
+        </ul></div></div>
+    </div>
+    <p class="small" style="margin:12px 0 0">A kitűzés két részből áll: az <b>irodai rész</b> lényegében tervezés (a cél, a szakmai szabályok és a terepviszonyok mérlegelése térkép alapján), a <b>helyszíni kitűzés</b> pedig a ponthely terepi kiválasztása és megjelölése. A kitűzési jegyzőkönyv lényegében egy <b>pontleírás-gyűjtemény</b>; a legfontosabb feljegyzés a helyszínrajzok mellett a pontok <b>összeláthatóságára</b> vonatkozik. Magaspontokhoz törzslap-nyomtatványt csatolunk.</p>
+  </div>
+</section>
+
+<!-- ============ 3. HELYSZÍNI ELŐKÉSZÍTÉS ============ -->
+<section>
+  <h2><span class="num-badge">3</span> A helyszíni előkészítés munkaszakasza</h2>
+
+  <p style="margin-top:0">A helyszíni előkészítésnek <b>kettős célja</b> van: (1) az <b>adott pontok megszemlélése</b>, meggyőződni azok használhatóságáról; (2) az <b>új alappontok helyének kijelölése</b> a valóságban.</p>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>Az adott pontok szemlélése</h3>
+      <p style="margin-top:0">A terepre visszük a topográfiai térképet és a kitűzési jegyzőkönyvet. További felszerelés: <b>távcső</b>, navigációs GPS-vevő (a pont biztosabb megtalálásához), szerszámok, mérőszalag, tájoló, mérőállomás és tartozékai, szemlélőlétra, festék, jelzőzászló / fólia / színes szalag.</p>
+      <p>A topográfiai térkép alapján felkeressük a helyszínt, majd a pontleírás <b>helyszínrajza</b> alapján magát a pontot. Ha nincsenek pontos méretek, de feltételezhető a földalatti jel megléte, <b>szabad álláspontot</b> létesítünk a közelben, és <b>polárisan kitűzzük</b> a ponthelyet.</p>
+      <p style="margin-bottom:0">Meg kell győződni a pont <b>azonosságáról</b>: felsőrendű pontnál az <b>őrpontok</b>, alacsonyabb rendűnél a helyszínrajz méretei igazítanak el. Magaspontnál fel kell tárni és <b>újra kell mérni az őrhálózatot</b>, majd újraszámítani a pont koordinátáit. A <b>fejelőkő</b> csak kiegészítés, nem az eredeti pont — negyedrendű munkánál el kell távolítani, hogy a pontraállás az eredeti központi jel fölött történjen.</p>
+    </div>
+    <div class="card">
+      <h3>A magaspont levetítése a kő felső lapjára</h3>
+      <ol style="margin-top:0">
+        <li>A mérőtoronytól alkalmas távolságra felállítjuk a teodolitot, <b>megirányozzuk a jelet</b>, és az irányt <b>két ponttal</b> megjelöljük a kő felső lapján, majd ceruzavonallal összekötjük.</li>
+        <li>Ugyanezt <b>második távcsőállásban</b> is elvégezzük, és a kettőt <b>közepeljük</b>.</li>
+        <li>A műveletet olyan második műszerállásból is megismételjük, ahonnan a metsződő vonalak <b>közel 90°-os szöget</b> zárnak be.</li>
+        <li>A két közel merőleges levetítés metszéspontja a jel helye (<b>K</b>) a kő felső lapján — rendszerint csak néhány cm-re külpontos.</li>
+        <li>A külpontosság mértékét (<i class="v">t</i>) szalaggal <b>mm élesen</b>, a központ–külpont irányszöget <b>tájolóval</b> mérjük.</li>
+        <li><b>Ellenőrzés:</b> valamely ismert pont irányára <b>ortogonálisan</b> is bemérjük a külpontot (abszcissza <i class="v">a</i>, ordináta <i class="v">b</i>, mm élesen). A külpontos jel koordinátáit kétszer — polárisan és ortogonálisan bemért pontként — számítjuk; <b>cm élességgel ugyanazt kell kapnunk</b>.</li>
+      </ol>
+      <p class="small" style="margin-bottom:0">Az új pont szemlélése és kitűzése azt jelenti, hogy a terepen felkeressük az irodai tervezéskor kiszemelt ponthelyet, minden tényező mérlegelésével döntünk a véglegesről, előzetes helyszínrajzot készítünk, és a kitűzési jegyzőkönyvben feljegyezzük a <b>pontról látható irányokat</b>. A közelítő helyet navigációs GPS-szel bemérjük.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. ÁLLANDÓSÍTÁS ============ -->
+<section>
+  <h2><span class="num-badge">4</span> Az építés és állandósítás munkaszakasza</h2>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Ideiglenes pontjelek</h3>
+      <p style="margin-top:0">Céljuk, hogy a mérés idején a pont <b>látható és irányozható</b> legyen, a távméréshez <b>visszaverő jelet</b> lehessen elhelyezni, a műszert fel lehessen állítani, és a műszerállásról a mérendő pontok láthatók legyenek.</p>
+      <ul style="margin-bottom:0">
+        <li><b>Tripód</b> — régen fából, ma fémből: közel függőleges középrudat <b>három támasz</b> emel a pont fölé. Tetején régen pontszámot tartalmazó számdeszka, ma inkább egyértelműen irányozható henger. A középrúd alja a talaj fölött kb. <b>2 m</b>-re van, így a kő fölött a műszer <b>központosan</b> felállítható.</li>
+        <li><b>Bipód</b> — a középrudat csak <b>két támasz</b> emeli; stabilitás miatt egy harmadik kitámasztó lábat is kell hozzáerősíteni.</li>
+        <li><b>Tetőjel</b> — régen épület tetején külön ácsolt jelrúd; ma épített pillér és belecsavarható henger, ami műszerállásra és irányzásra <b>egyaránt</b> alkalmas.</li>
+        <li><b>Kukoricaállvány</b> — a hosszúoldalú sokszögeléshez kialakított jel, a szomszédos pontok közötti összelátást biztosította; magassága <b>4–7 m</b>.</li>
+        <li><b>Létraállvány</b> — 1 m és 3 m hosszú alumínium létraelemekből, <b>néhány métertől akár 40 m</b> magasságig.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Az állandósítás</h3>
+      <p style="margin-top:0">Az állandósítás a pont <b>végleges megjelölése</b>, a rendűségnek és rendeltetésnek megfelelő módon. Utána kell elkészíteni a <b>végleges helyszínrajzot</b> a pontos méretekkel.</p>
+      <p>A követ úgy kell elhelyezni, hogy <b>felső lapja közel vízszintes</b> legyen, egyik oldala pedig párhuzamos valamely közeli vonalas létesítménnyel vagy égtájjal. A legfontosabb: a <b>központi jel és a földalatti jel egy függőlegesbe kerüljön</b>.</p>
+      <p><b>A kivitelezés menete:</b> a gödör kiásása után az alján elhelyezik a (legalsó) földalatti jelet; a gödör szélén két karót vernek le úgy, hogy a rajtuk átfektetett lécet a földalatti jel fölé függesztett zsinór metssze. A függőzsinór helyét a lécen, a léc helyzetét a karók tetején megjelölik — így biztosítható a földalatti jel függőlegesének kijelölése a későbbi anyapont elhelyezésekor.</p>
+      <div class="warn" style="margin-bottom:0"><b>Amit nem szabad elfelejteni.</b> Meg kell mérni a földalatti jel és a vízszintes léc közötti (<i class="v">h</i><sub>1</sub>), valamint a kő felső lapja és a léc közötti (<i class="v">h</i><sub>2</sub>) távolságot. Ebből számítható a földalatti jel és a kő felső lapja közötti magasságkülönbség, amit a kő magasságából levonva megkapjuk a <b>földalatti jel magasságát</b> — ennek az adatnak <b>szerepelnie kell a pontleíráson</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. MÉRÉS: IRÁNYMÉRÉS ============ -->
+<section>
+  <h2><span class="num-badge">5</span> A mérés munkaszakasza — iránymérés</h2>
+
+  <div class="card">
+    <h3>Előkészítés</h3>
+    <p style="margin-top:0"><b>A meghatározási terv előkészítése:</b> ceruzával berajzoljuk a mérendő irányokat. <b>Irodai előkészítés:</b> papír-jegyzőkönyvnél a pontszámok előírása; hosszú, nehezen megtalálható irányoknál előzetes <b>irányszöget és távolságot</b> számítunk, hogy a terepen a „keresőfeladat” során a pont könnyebben megtalálható legyen a távcsőben. A zsebfüzetben a mérendő pont fajtáját és az <b>irányzás helyét</b> is fel kell jegyezni.</p>
+    <div class="kv" style="display:grid;grid-template-columns:auto 1fr;border:1px solid var(--line);margin-top:10px">
+      <div>negyedrendű teodolit</div><div>legalább <b>1″</b> közvetlen leolvasóképesség</div>
+      <div>ötödrendű teodolit</div><div><b>6″</b> leolvasóképesség</div>
+      <div>távmérő (előírás volt)</div><div><b>10 mm + 6 ppm</b>; mai távmérők: 1–5 mm állandó hiba + 1–3 ppm távolságfüggő hiba</div>
+      <div>magasságméréshez</div><div>mérnöki szintezőműszer megfelel</div>
+      <div>pontraállás</div><div><b>kényszerközpontosítás</b> ajánlott → annyi műszerállvány, prizma, jeltárcsa kell, amennyit a gazdaságos megoldás megkíván</div>
+    </div>
+    <p class="small" style="margin:10px 0 0">A szögmérő műszereknél fontos előkészítő tevékenység egyes <b>műszerhibák meghatározása és a műszer igazítása</b>; a távmérőknél a mérési idény előtt el kell végezni az <b>összeadó- és a szorzóállandó</b> meghatározását (kalibrálás). Elektronikus műszereknél a <b>műszerparaméterek</b> helyes beállítására különösen ügyelni kell.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Az iránymérés végrehajtása</h3>
+    <p style="margin-top:0"><b>Iránysorozat:</b> az egy mérési műveletbe bevont irányok összessége. <b>Forduló:</b> az iránysorozat mérése <b>két távcsőállásban</b>.</p>
+    <table style="margin-top:8px">
+      <thead><tr><th>Hálózat / munka</th><th style="width:22%">Fordulók száma</th><th>Megjegyzés</th></tr></thead>
+      <tbody>
+        <tr><td>elsőrendű hálózat</td><td><b>12</b> forduló</td><td rowspan="3">történeti adatok</td></tr>
+        <tr><td>harmadrendű hálózat</td><td><b>8</b> forduló</td></tr>
+        <tr><td>negyedrendű főpontok</td><td><b>4</b> forduló</td></tr>
+        <tr><td><b>negyedrendű pontmeghatározás</b></td><td><b>2</b> forduló</td><td>ez a szabály a pontpótlásoknál is betartandó</td></tr>
+        <tr><td><b>ötödrendű és felmérési pontsűrítés</b></td><td><b>1</b> forduló</td><td>a jelet egyidejűleg irányozzuk vízszintes és magassági értelemben</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px"><b>A negyedrendű iránymérés szabályai:</b></p>
+    <ul>
+      <li>az <b>első forduló első irányára 0°00′</b>, a második fordulóban <b>90°00′</b> legyen a leolvasás — ez felel meg a 180°/<i class="v">n</i> limbuszkör-elforgatásnak (<i class="v">n</i> = 2), az <b>osztáshibák csökkentése</b> céljából;</li>
+      <li>az <b>állótengely függőlegessé tételét</b> a két forduló között újra el kell végezni;</li>
+      <li>a két távcsőállás és a két forduló <b>közepelését még a terepen</b>, az álláspont elhagyása előtt el kell végezni; a két forduló irányonkénti különbségeinek átlagától való eltérés <b>nem haladhatja meg a 4″-et</b>;</li>
+      <li>az iránysorozat <b>kezdőirányának</b> egyértelműen jól irányozható pontot választunk, és az iránysorozat végén <b>újra megirányozzuk</b> a limbuszkör mozdulatlanságának ellenőrzésére — a kezdő- és záróirány eltérése <b>4″-nél kevesebb</b> legyen.</li>
+    </ul>
+    <p class="small" style="margin-bottom:0">Negyedrendű munkánál az iránymérést követően, <b>egy fordulóban, külön</b> végezték a magassági szögmérést. Az általános szabályok — szabatos pontraállás, az állótengely függőlegessé tétele, gondos irányzás — természetesen mindvégig érvényesek.</p>
+  </div>
+
+  <figure style="margin-top:16px">
+    <svg viewBox="0 0 680 260" role="img" aria-label="Külpontossági elemek meghatározása alapvonalas módszerrel">
+      <g font-family="Georgia">
+      <text x="20" y="18" font-size="10.5" fill="#132229" font-weight="bold">KÜLPONTOSSÁGI ELEMEK — ALAPVONALAS MÓDSZER</text>
+      <!-- torony -->
+      <path d="M300,80 L286,180 L354,180 L340,80 Z" fill="#9A741B" fill-opacity=".15" stroke="#9A741B" stroke-width="1.6"/>
+      <path d="M300,80 L320,58 L340,80 Z" fill="#9A741B" fill-opacity=".3" stroke="#9A741B" stroke-width="1.6"/>
+      <circle cx="320" cy="58" r="5" fill="#132229"/>
+      <text x="330" y="52" font-size="11" fill="#132229" font-weight="bold">M</text>
+      <text x="330" y="64" font-size="9" fill="#3B4E57">központ (toronygomb)</text>
+      <rect x="332" y="104" width="14" height="14" fill="#B31E38"/>
+      <text x="352" y="112" font-size="11" fill="#B31E38" font-weight="bold">K</text>
+      <text x="352" y="124" font-size="9" fill="#3B4E57">külpont (toronyablak)</text>
+      <line x1="320" y1="63" x2="339" y2="104" stroke="#2C6B50" stroke-width="2"/>
+      <text x="290" y="92" font-size="10.5" fill="#2C6B50" font-weight="bold">t</text><text x="296" y="92" font-size="8" fill="#2C6B50">KM</text>
+      <!-- alapvonal -->
+      <circle cx="120" cy="216" r="6" fill="#132229"/><text x="106" y="236" font-size="11" fill="#132229" font-weight="bold">A</text>
+      <circle cx="300" cy="228" r="6" fill="#132229"/><text x="296" y="248" font-size="11" fill="#132229" font-weight="bold">B</text>
+      <line x1="126" y1="216" x2="294" y2="227" stroke="#1E5F86" stroke-width="2.6"/>
+      <text x="190" y="212" font-size="10.5" fill="#1E5F86" font-weight="bold">a</text>
+      <text x="150" y="252" font-size="9.5" fill="#1E5F86">alapvonal — hosszát megmérjük</text>
+      <!-- iranyok -->
+      <g stroke="#B31E38" stroke-width="1.3" stroke-dasharray="4 3">
+        <line x1="122" y1="210" x2="318" y2="64"/><line x1="126" y1="212" x2="334" y2="110"/>
+        <line x1="302" y1="222" x2="320" y2="66"/><line x1="304" y1="223" x2="336" y2="114"/>
+      </g>
+      <text x="146" y="188" font-size="10" fill="#B31E38" font-weight="bold">α</text><text x="154" y="192" font-size="8" fill="#B31E38">M</text>
+      <text x="170" y="204" font-size="10" fill="#B31E38" font-weight="bold">α</text><text x="178" y="208" font-size="8" fill="#B31E38">K</text>
+      <text x="286" y="150" font-size="10" fill="#B31E38" font-weight="bold">β</text><text x="293" y="154" font-size="8" fill="#B31E38">M</text>
+      <text x="312" y="176" font-size="10" fill="#B31E38" font-weight="bold">β</text><text x="319" y="180" font-size="8" fill="#B31E38">K</text>
+      <!-- P irany -->
+      <line x1="346" y1="108" x2="620" y2="70" stroke="#132229" stroke-width="1.6" marker-end="url(#a3)"/>
+      <text x="624" y="68" font-size="11" fill="#132229" font-weight="bold">P</text>
+      <text x="470" y="80" font-size="10" fill="#132229">tetszőleges irány a K külpontról</text>
+      <path d="M352,112 A 30 30 0 0 0 372 96" fill="none" stroke="#2C6B50" stroke-width="1.6"/>
+      <text x="374" y="118" font-size="11" fill="#2C6B50" font-weight="bold">ε</text>
+      <!-- doboz -->
+      <rect x="420" y="150" width="240" height="90" fill="#132229" fill-opacity=".05" stroke="#A8B8BC"/>
+      <text x="434" y="170" font-size="10.5" fill="#132229" font-weight="bold">A KÜLPONTOSSÁGI ELEMEK</text>
+      <text x="434" y="190" font-size="10" fill="#132229">t (vagy r) — a külpontosság lineáris mértéke</text>
+      <text x="434" y="206" font-size="10" fill="#132229">ε — a külpontossági szög, minden P pontra külön</text>
+      <text x="434" y="226" font-size="9.5" fill="#3B4E57">t és δ a koordinátákból számítható; ε három</text>
+      <text x="434" y="238" font-size="9.5" fill="#3B4E57">szögérték összegeként adódik.</text>
+      <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#132229"/></marker></defs>
+      </g>
+    </svg>
+    <figcaption>Az alapvonal <b>három célt</b> szolgál egyszerre: az α<sub>K</sub>, α<sub>M</sub> törésszögek a magaspontlevezetéshez és az őrhálózathoz is kellenek — az egyszer mért adatok újra felhasználhatók.</figcaption>
+  </figure>
+
+  <div class="card" style="margin-top:14px">
+    <h3>A segédpontos módszer</h3>
+    <p style="margin-top:0">A segédpontokat úgy kell felvenni, hogy a <b>központ (M), a külpont (K) és a segédpont (S) függőleges vetülete egy egyenesre essék</b>.</p>
+    <p style="margin-bottom:0">Az 1. toronyablakban létesített K<sub>1</sub> külponton felállítjuk a műszert és elvégezzük az iránymérést; az iránysorozatba a tetszőleges P pont mellett beleértjük az <b>S<sub>1</sub> jeltárcsát</b> és a szomszédos toronyablakban kitűzött <b>K<sub>2</sub> pontot</b> is (ennek irányozhatónak kell lennie). Megmérjük a K<sub>1</sub>K<sub>2</sub> = <i class="v">a</i> távolságot. Ekkor a keresett <b>ε szög a mért φ szög kiegészítő szöge</b>, tehát egyszerűen számítható; a keresett <i class="v">r</i> távolság pedig a K<sub>1</sub>K<sub>2</sub>M háromszögből, a mért adatokból <b>szinusztétellel</b>. A képlet általánosítható: toronyméréskor négy toronyablakban, négy műszerállásra és a velük szemben kijelölt segédpontokra kell alkalmazni.</p>
+  </div>
+</section>
+
+<!-- ============ 6. TÁVMÉRÉS ÉS REDUKCIÓK ============ -->
+<section>
+  <h2><span class="num-badge">6</span> A távmérés és a távolságok redukálása</h2>
+
+  <div class="card">
+    <h3>A távmérés végrehajtása</h3>
+    <p style="margin-top:0">A távmérőt a mérési idény előtt <b>kalibrálni</b> kell: meg kell határozni az <b>összeadó-</b> és a <b>szorzóállandót</b>, ami mindig az adott <b>prizmakészlettel együtt</b> érvényes. (Metrológiai értelemben a kalibrálás tágabb fogalom: a mérőeszköz által jelzett érték és az etalonnal megvalósított érték közötti összefüggés megállapítása.)</p>
+    <p style="margin-bottom:0">A mérés <b>többszöri ismétléssel</b> történjen, a leolvasások szórását figyelve. A ferde távolság vízszintesre redukálásához szükség van a fénykibocsátás kiindulópontja és a visszaverődés helye közötti <b>magasságkülönbségre</b>, vagy az irány <b>zenitszögére</b>. A zenitszöget a magassági szögmérésből vesszük át, ami <b>két távcsőállásban közepelt</b> érték; ha csak egy távcsőállásban mértünk, az <b>indexhibát</b> is figyelembe kell venni. A távméréshez hozzátartozik a <b>meteorológiai adatok</b> mérése is.</p>
+  </div>
+
+  <figure style="margin-top:16px">
+    <svg viewBox="0 0 680 210" role="img" aria-label="A távolságredukciók lánca">
+      <g font-family="Georgia">
+      <text x="20" y="18" font-size="10.5" fill="#132229" font-weight="bold">A REDUKCIÓK LÁNCA — A LEOLVASOTT ÉRTÉKTŐL A VETÜLETI TÁVOLSÁGIG</text>
+      <g>
+      <rect x="16" y="34" width="96" height="46" fill="#132229" fill-opacity=".07" stroke="#132229" stroke-width="1.4"/>
+      <text x="64" y="54" font-size="10.5" text-anchor="middle" fill="#132229" font-weight="bold">D leolv.</text>
+      <text x="64" y="70" font-size="9" text-anchor="middle" fill="#3B4E57">leolvasott</text>
+      <rect x="140" y="34" width="96" height="46" fill="#1E5F86" fill-opacity=".10" stroke="#1E5F86" stroke-width="1.4"/>
+      <text x="188" y="54" font-size="10.5" text-anchor="middle" fill="#1E5F86" font-weight="bold">D m</text>
+      <text x="188" y="70" font-size="9" text-anchor="middle" fill="#3B4E57">mért</text>
+      <rect x="264" y="34" width="96" height="46" fill="#1E5F86" fill-opacity=".10" stroke="#1E5F86" stroke-width="1.4"/>
+      <text x="312" y="54" font-size="10.5" text-anchor="middle" fill="#1E5F86" font-weight="bold">D f</text>
+      <text x="312" y="70" font-size="9" text-anchor="middle" fill="#3B4E57">ferde</text>
+      <rect x="388" y="34" width="96" height="46" fill="#2C6B50" fill-opacity=".10" stroke="#2C6B50" stroke-width="1.4"/>
+      <text x="436" y="54" font-size="10.5" text-anchor="middle" fill="#2C6B50" font-weight="bold">D v</text>
+      <text x="436" y="70" font-size="9" text-anchor="middle" fill="#3B4E57">vízszintes</text>
+      <rect x="512" y="34" width="96" height="46" fill="#2C6B50" fill-opacity=".10" stroke="#2C6B50" stroke-width="1.4"/>
+      <text x="560" y="54" font-size="10.5" text-anchor="middle" fill="#2C6B50" font-weight="bold">D alap</text>
+      <text x="560" y="70" font-size="9" text-anchor="middle" fill="#3B4E57">alapfelületi</text>
+      <rect x="264" y="140" width="152" height="46" fill="#B31E38" fill-opacity=".12" stroke="#B31E38" stroke-width="1.8"/>
+      <text x="340" y="160" font-size="11" text-anchor="middle" fill="#B31E38" font-weight="bold">D EOV — vetületi távolság</text>
+      <text x="340" y="176" font-size="9" text-anchor="middle" fill="#3B4E57">ez megy a számításba</text>
+      </g>
+      <g stroke="#132229" stroke-width="1.4" marker-end="url(#a4)">
+      <line x1="114" y1="57" x2="136" y2="57"/><line x1="238" y1="57" x2="260" y2="57"/>
+      <line x1="362" y1="57" x2="384" y2="57"/><line x1="486" y1="57" x2="508" y2="57"/>
+      <line x1="560" y1="82" x2="560" y2="120"/><line x1="556" y1="120" x2="420" y2="152"/>
+      </g>
+      <text x="126" y="104" font-size="9" fill="#1E5F86" text-anchor="middle">műszer-</text>
+      <text x="126" y="115" font-size="9" fill="#1E5F86" text-anchor="middle">állandók</text>
+      <text x="250" y="104" font-size="9" fill="#1E5F86" text-anchor="middle">meteoroló-</text>
+      <text x="250" y="115" font-size="9" fill="#1E5F86" text-anchor="middle">giai javítás</text>
+      <text x="374" y="104" font-size="9" fill="#2C6B50" text-anchor="middle">magasság-</text>
+      <text x="374" y="115" font-size="9" fill="#2C6B50" text-anchor="middle">különbség</text>
+      <text x="498" y="104" font-size="9" fill="#2C6B50" text-anchor="middle">alapfelületi</text>
+      <text x="498" y="115" font-size="9" fill="#2C6B50" text-anchor="middle">javítás</text>
+      <text x="600" y="112" font-size="9" fill="#B31E38">vetületi javítás</text>
+      <defs><marker id="a4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#132229"/></marker></defs>
+      </g>
+    </svg>
+    <figcaption>A mért távolságot <b>minden rendű</b> alappontsűrítésnél redukálni kell a számítás síkjára — különben lényeges hibát követnénk el. Mérőállomásnál a redukció az adatrögzítés előtt is megtörténhet.</figcaption>
+  </figure>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>1. Műszerállandók miatti javítás</h3>
+      <p style="margin-top:0">Az <i class="v">a</i> <b>összeadóállandó</b> (mm) és a <i class="v">b</i> geometriai <b>szorzóállandó</b> (mm/km = ppm) miatti javítás:</p>
+      <div class="eq"><span class="cap">mm egységben</span>Δ<sub>műsz</sub> = <i class="v">a</i> + <i class="v">b</i> · <i class="v">D</i><sub>[km]</sub></div>
+      <div class="eq"><i class="v">D</i><sub>m</sub> = <i class="v">D</i><sub>leolv</sub> + Δ<sub>műsz</sub></div>
+    </div>
+    <div class="card">
+      <h3>2. Meteorológiai javítás</h3>
+      <p style="margin-top:0"><b>Szorzóállandó jellegű</b>, az <i class="v">A</i> <b>atmoszférikus faktor</b> (ppm) fejezi ki, amely műszertől, hőmérséklettől és légnyomástól függ (a gyártók — pl. Sokkia, Topcon — külön képletet adnak meg):</p>
+      <div class="eq"><span class="cap">ferde távolság</span><i class="v">D</i><sub>f</sub> = <i class="v">D</i><sub>m</sub> + <i class="v">A</i><sub>[ppm]</sub> · <i class="v">D</i><sub>[km]</sub></div>
+    </div>
+    <div class="card">
+      <h3>3. Magasságkülönbség miatti javítás</h3>
+      <p style="margin-top:0">A legtöbb esetben a távmérő irány <i class="v">z</i> zenitszögét mérjük:</p>
+      <div class="eq"><i class="v">D</i><sub>v</sub> = <i class="v">D</i><sub>f</sub> · sin <i class="v">z</i></div>
+      <p>Ritkábban a magasságkülönbségből, <b>Pitagorasz-tétellel</b>:</p>
+      <div class="eq"><i class="v">D</i><sub>v</sub> = √( <i class="v">D</i><sub>f</sub>² − Δ<i class="v">H</i>² )</div>
+      <p class="small" style="margin-bottom:0">ahol Δ<i class="v">H</i> az álláspont ismert magasságából (<i class="v">H</i><sub>műszer</sub>) és a mért műszermagasságból (<i class="v">h</i><sub>műszer</sub>), illetve a prizma magasságából (<i class="v">H</i><sub>prizma</sub>, <i class="v">h</i><sub>prizma</sub>) adódik.</p>
+    </div>
+    <div class="card">
+      <h3>4. Alapfelületi javítás</h3>
+      <p style="margin-top:0">Az alapfelületet <b>gömbnek</b> tekintjük, <i class="v">R</i> = 6 378 000 m sugárral. A javítás attól függ, hogy a mért távolság az alapfelület <b>fölött vagy alatt</b>, és milyen távol van tőle. Ezt a távolság közepénél értelmezett <b><i class="v">H</i><sub>K</sub></b> tengerszint feletti magassággal jellemezzük:</p>
+      <div class="eq"><span class="cap">alapfelületi javítás</span>Δ<sub>alap</sub> = − <i class="v">D</i><sub>v</sub> · <span class="frac"><span><i class="v">H</i><sub>K</sub></span><span><i class="v">R</i></span></span> &nbsp;&nbsp;→&nbsp;&nbsp; <i class="v">D</i><sub>alap</sub> = <i class="v">D</i><sub>v</sub> + Δ<sub>alap</sub></div>
+      <p style="margin-bottom:0"><b>Előjel:</b> ha <i class="v">H</i><sub>K</sub> pozitív (tengerszint felett mérünk), a javítás <b>negatív</b>; tengerszint alatt pozitív. Negyedrendű munkánál <i class="v">H</i><sub>K</sub>-t <b>minden egyes távolsághoz külön</b> állapították meg a trigonometriai magasságmérés előzetes feldolgozásából; felmérési pontsűrítésnél, kis munkaterületen egységes <b>átlagértéket</b> használunk.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>5. Vetületi javítás (EOV)</h3>
+    <p style="margin-top:0">A vetületi javítás a <b>vetület típusától</b> függ (hengervetület, sztereografikus vetület…). EOV-re értelmezve figyelembe kell venni a távolság közepéhez tartozó, méter egységben adott <b><i class="v">x</i><sub>K</sub></b> koordinátát is: az EOV <b>metsző</b> hengervetület, <i class="v">m</i><sub>0</sub> = 0,99993 méretaránytényezővel, és a hossztorzulás a vetületi kezdővonaltól (<i class="v">x</i> = 200 000 m) mért távolsággal nő.</p>
+    <div class="eq"><span class="cap">vetületi méretaránytényező és javítás</span><i class="v">k</i> = <i class="v">m</i><sub>0</sub> · ( 1 + <span class="frac"><span>(<i class="v">x</i><sub>K</sub> − 200 000)²</span><span>2<i class="v">R</i>²</span></span> ) &nbsp;&nbsp;;&nbsp;&nbsp; Δ<sub>EOV</sub> = ( <i class="v">k</i> − 1 ) · <i class="v">D</i></div>
+    <p style="margin-bottom:0">Negyedrendű pontmeghatározásnál minden egyes távolsághoz a végpontok előzetes koordinátái alapján <b>külön</b> állapítják meg a vetületi javítást. Felmérési alappontsűrítésnél az <i class="v">x</i><sub>K</sub>-t a munkaterület közepére vonatkozóan térképről mérjük vagy az adott pontok <i class="v">x</i> koordinátáinak átlagaként számítjuk, a javítást <b>D = 1000 m-re, mm/km (ppm) egységben</b> határozzuk meg, és az egész munkaterületre érvényesnek tekintjük.</p>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>6. Külpontos műszerállás miatti javítás</h3>
+      <p style="margin-top:0">A külpontosan mért távolság központosításához a külpontosság két adatát (<i class="v">r</i>, <i class="v">ε</i>) ugyanúgy értelmezzük, mint külpontos iránymérésnél. A központos távolság <b>koszinusztétellel</b>:</p>
+      <div class="eq"><i class="v">D</i><sub>közp</sub> = √( <i class="v">D</i>² + <i class="v">r</i>² − 2·<i class="v">D</i>·<i class="v">r</i>·cos <i class="v">ε</i> )</div>
+    </div>
+    <div class="note" style="align-self:start"><b>Egyszerűsítés felmérési pontsűrítésnél.</b> Megengedhető, hogy a <b>szorzóállandó jellegű</b> tényezőket összevonjuk: a geometriai szorzóállandó, a meteorológiai javítás, az alapfelületi javítás és a vetületi javítás 1 km-re vonatkoztatott ppm-értéke <b>egyetlen összevont ppm-értékké</b> adható össze. A javításokat D = 1000 m-re számítjuk mm/km egységben, az egyes távolságok javításait pedig mm-ben kapjuk.</div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Alappontsűrítés mérőállomással — a gyakorlat sajátosságai</h3>
+    <ul style="margin-top:0;margin-bottom:0">
+      <li>A műszereket és szoftvereket <b>a munka megkezdése előtt</b> tanulmányozni kell, a <b>paraméterek beállítására</b> különös gondot fordítva.</li>
+      <li>A felmérési hálózat többnyire <b>sokszögvonal-hálózat</b>, de a pontokról a látható magaspontokat, távolabbi alappontokat is mérjük — nemcsak a szomszédokat. A párhuzamos utcákban futó vonalakat a <b>keresztutcákban érdemes összekötni</b>; ideális esetben pontonként <b>2 tájékozó irány</b> látszik.</li>
+      <li>A mérést <b>kényszerközpontosan</b> ajánlott végezni.</li>
+      <li>Egyidejű vízszintes és magassági irányzással a <b>trigonometriai magasságmeghatározás</b> is megtörténik, ha a műszer- és jelmagasságot bevittük.</li>
+      <li>A hálózat távolságait <b>oda-vissza</b> mérjük — ez a távmérést és a magassági meghatározást is ellenőrzi.</li>
+      <li><b>Azonos típusú prizmákat</b> használjunk (eltérő összeadóállandó → hiba).</li>
+      <li>A mérés gyakran <b>egy távcsőállásban</b> is végezhető, mert a legtöbb műszerhiba a tároláskor figyelembe vehető.</li>
+      <li><b>Kapcsolópontok:</b> a legalább két álláspontról mért közös pontok, amelyek az álláspontok összekapcsolását, a hálózat jobb összhangját segítik.</li>
+      <li>Ha az alappont- és részletmérés egyidejű, az állásponton <b>előre vegyük az alappontokkal kapcsolatos mérést</b>. A műszer mozdulatlanságát egy kiválasztott alappont időnkénti újrairányzásával ellenőrizzük (a kezdőirányra célszerű 0 irányértéket beállítani).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 7. SZÁMÍTÁS ============ -->
+<section>
+  <h2><span class="num-badge">7</span> A számítás munkaszakasza</h2>
+
+  <table>
+    <thead><tr><th style="width:50%">Pontonkénti számítás</th><th>Együttes kiegyenlítés</th></tr></thead>
+    <tbody>
+      <tr><td>Mérés kimaradhat a számításból, vagy csak ellenőrzésre szolgál.</td><td><b>Minden mérés szerepel</b> a számításban, hatása van a koordinátákra.</td></tr>
+      <tr><td>Egyes méréseket <b>többször</b> használnak fel.</td><td>Minden mérés <b>csak egyszer</b> szerepel.</td></tr>
+      <tr><td>Nem egyértelmű a végeredmény: függ a számítandó pontok sorrendjétől és a számítást végző személytől.</td><td><b>Egyértelmű</b> a végeredmény, ha jól definiáltuk a számítást.</td></tr>
+      <tr><td>Kézi adatbevitel, manuális számítás, emberi beavatkozás → <b>lassú</b>.</td><td>Automatizált, szoftveres, <b>gyors</b> (akár valós idejű).</td></tr>
+      <tr><td>Az egyes <b>pontkapcsolások</b> kötöttségeire, geometriai feltételeire jobban tekintettel kell lenni.</td><td>A hálózat összességének geometriája számít; <b>többféle különleges alakzat</b> is kezelhető.</td></tr>
+      <tr><td><b>Nincsenek</b> pontossági mérőszámok.</td><td><b>Vannak</b> pontossági mérőszámok.</td></tr>
+      <tr><td>A meghatározási vázlaton a <b>„klasszikus”</b> jelöléseket kell alkalmazni; a számítás sorrendje követhető.</td><td>A meghatározási vázlaton a <b>kiegyenlítés</b> jelöléseit kell alkalmazni.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn" style="margin-top:12px"><b>A pontkapcsolások hátránya.</b> Nem minden mérést lehet felhasználni — ezek csak ellenőrzésre szolgálnak, de <b>nem befolyásolják a pont koordinátáit</b>. Ugyanakkor előfordul, hogy egyes méréseket <b>kétszer</b> veszünk figyelembe. A kiegyenlítés előnye az automatizáltság és az egyértelműség; a felhasználó szaktudása és a kritikus pontokon való közbeavatkozása azonban továbbra is nélkülözhetetlen.</div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>A kiegyenlítéssel történő számítás menete</h3>
+      <ol style="margin-top:0;margin-bottom:0">
+        <li>A számítás <b>paramétereinek</b> megadása (súlyozás!).</li>
+        <li><b>Adatok beolvasása.</b></li>
+        <li><b>Előzetes számítások</b> (közelítő koordináták).</li>
+        <li>A <b>javítási egyenletrendszer</b> felállítása (A mátrix).</li>
+        <li>A <b>normálegyenlet-rendszer</b> képzése és megoldása.</li>
+        <li>A <b>kiegyenlített koordináták</b> és a <b>pontossági mérőszámok</b> képzése.</li>
+        <li>Az eredmények <b>közlése és értékelése</b>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Hálózati szemlélet</h3>
+      <p style="margin-top:0">Az együttes kiegyenlítés nemcsak a számítást automatizálja, hanem a <b>teljes munkafolyamat átgondolását</b> kívánja: már a kitűzéskor, szemléléskor, méréskor is <b class="hl">hálózatban kell gondolkodni</b>, nem egyedi pontkapcsolásokban.</p>
+      <ul style="margin-bottom:0">
+        <li>Egy látszólag <b>szabad sokszögvonal</b>, amelyről ismert pontokra is mértünk irányokat, kiegyenlítéssel megfelel a pontsűrítés előírásainak, mert elegendő a fölös adat.</li>
+        <li>Külterületen három új pont „háromszöge”, amelyek között irányt és távolságot mértünk, de adott pontokra csak irányt — <b>kiegyenlítéssel számítható alakzat</b>.</li>
+        <li>Két, egymáshoz közeli új pont, amelyeket hagyományosan külpontnak tekintenénk: a köztük mért irány és távolság kiegyenlítésnél <b>erősíti a hálózatot</b>, nem csak ellenőrzés.</li>
+        <li>A magasponttal kapcsolatos külön számítások (toronyablakok központosítása, horizontzárás, magaspontlevezetés) kiegyenlítéskor <b>elhagyhatók</b>: minden álláspontot külön új pontként kezelünk. A magaspont őrhálózatát <b>szabad hálózatként</b> célszerű kiegyenlíteni, majd a végleges helyre eltolni és országosan tájékozni.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Sokszögelési csomópont (a pontonkénti számítás klasszikus eszköze)</h3>
+    <p style="margin-top:0"><b>Sokszögelési csomópont</b> az a vízszintes alappont, amelynek számítása az oda befutó <b>legalább három</b> sokszögvonal méréseinek <b>együttes</b> figyelembevételével történik. Értelme: a mérési és kerethibák ne csak egy vonal mentén, hanem <b>területre</b> oszoljanak el, minden mérés befolyásolja a végeredményt, és ne alakuljanak ki túl hosszú vonalak.</p>
+    <p><b>Ha a csomóponton nincs iránymérés:</b> a vonalak haladási irányát úgy vesszük fel, hogy a kezdőpont mindig az adott pont, a végpont a csomópont; mindhárom vonalból <b>szabad sokszögvonalként</b> kiszámítjuk a csomópont koordinátáit; a végleges koordinátát a három előzetes érték <b>súlyozott számtani átlagaként</b> kapjuk, ahol a súly a vonalhossz reciproka:</p>
+    <div class="eq"><span class="cap">súly felmérési (ötödrendű) pontsűrítésnél</span><i class="v">p<sub>i</sub></i> = <span class="frac"><span><i class="v">c</i></span><span><i class="v">T<sub>i</sub></i></span></span> &nbsp;&nbsp; ahol &nbsp; <i class="v">T<sub>i</sub></i> = Σ <i class="v">t<sub>j</sub></i></div>
+    <p class="small">A <i class="v">c</i> számlálót úgy választjuk meg, hogy a súly 1–10 közötti, könnyen kezelhető szám legyen; a vonalhosszt km-ben vagy hektométerben írjuk be. <b>Negyedrendű</b> munkaterületen a súlyozásnál nemcsak a vonal hosszát, hanem a vonalban mért <b>sokszögoldalak darabszámát</b> is figyelembe vették. Végül minden befutó vonalat <b>egyszeresen tájékozott</b> vonalként számítunk ki.</p>
+    <p style="margin-bottom:0"><b>Ha a csomóponton is végeztünk iránymérést:</b> kiválasztunk egy onnan irányzott pontot (pl. CS→T<sub>1</sub>), mindegyik vonalból <b>irányszög-átvitellel</b> levezetjük ennek előzetes tájékozott irányértékét, majd <b>súlyozott átlagként</b> (súly: a vonalban lévő sokszögpontok számának reciproka) számítjuk a legvalószínűbb δ<sub>CS→T1</sub> értéket. Ezután vonalanként szögzáróhibát számolunk és elosztjuk a törésszögek között, levezetjük a csomópont koordinátáit, súlyozott átlagot képezünk, tájékozunk a csomóponton, végül a vonalakat <b>kétszeresen tájékozott</b> sokszögvonalként számítjuk. A koordinátaszámítás után minden ponton el kell végezni a <b>végleges tájékozást</b>, kimutatva az irányeltéréseket és a rendűségnek megfelelő hibahatárokat.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Fiktív mérések és a szabad álláspont</h3>
+    <p style="margin-top:0"><b>Fiktív mérések:</b> ha egy új pontba nemcsak közvetlenül mért irányok és távolságok, hanem <b>sokszögvonalak</b> is befutottak, célszerű volt a vonalakat a <b>záróoldalukkal</b> helyettesíteni, és így együtt kezelni a közvetlenül mért adatokkal az egypontos kiegyenlítésben. A <b>beillesztett</b> vonal (nincs iránymérés a kezdőponton és a csomópontban) a záróoldal <b>hosszával</b> helyettesíthető — mintha csak távolságot mértünk volna; az <b>egyszeresen tájékozott</b> vonal a záróoldal <b>irányszögével és hosszával</b> — olyan, mint egy poláris pont; ha a csomópontban is mértünk irányt, akkor az olyan, mint egy <b>külső-belső irány + távolság</b> együtt.</p>
+    <p style="margin-bottom:0"><b>A szabad álláspont</b> szabatos módszere a <b>legkisebb négyzetek elve szerinti kiegyenlítés</b>: ez az egypontos kiegyenlítés olyan esete, amikor nincsenek külső irányok. <b>Három ismeretlen</b> van: az álláspont <i class="v">y</i>, <i class="v">x</i> koordinátái és a mért iránysorozat <i class="v">z<sub>k</sub></i> tájékozási szöge. A lépések: előzetes értékek felvétele → javítási egyenletek (A mátrix) → normálegyenlet-rendszer (jelen esetben <b>3×3-as</b>) → megoldás → az ismeretlenek kiegyenlített értéke <b>és középhibája</b>. A régebbi <b>transzformációs</b> megoldás síkbeli hasonlósági transzformációra vezette vissza a feladatot: a mért irányértékeket egy helyi rendszer irányszögeinek tekintve az I. rendszer origóját (az álláspontot) számították át a II. (országos) rendszerbe.</p>
+  </div>
+</section>
+
+<!-- ============ 8. ELLENŐRZÉS, MUNKARÉSZEK ============ -->
+<section>
+  <h2><span class="num-badge">8</span> Az ellenőrzés és vizsgálat munkaszakasza</h2>
+
+  <div class="grid g3">
+    <div class="tblock"><div class="n">1</div><div><b>Önellenőrzés</b> A munkát végző személy végzi, <b>munkavégzés közben</b>, de legkésőbb a munkaszakasz végén. Felhasználja a szakmai szabályzat geometriai kényszereit és hibahatárait.</div></div>
+    <div class="tblock"><div class="n">2</div><div><b>Belső vizsgálat</b> A <b>cég</b> ezzel megbízott munkatársa vagy vezetője végzi: kis munkánál a leadás előtt, nagyobb munkánál a munkaszakaszok végén.</div></div>
+    <div class="tblock"><div class="n">3</div><div><b>Külső vizsgálat</b> Az <b>átvevő szerv</b>: negyedrendű pontsűrítésnél a <b>FÖMI</b>, alacsonyabb rendűnél az illetékes megyei vagy körzeti <b>földhivatal</b>.</div></div>
+  </div>
+
+  <div class="warn" style="margin-top:12px"><b>Alapszabály.</b> Alappontsűrítésnél az ún. <b>megtűrt hibák száma nulla</b>: nem szabad a munkát folytatni vagy leadni, amíg abban hibahatárt meghaladó eltérések találhatók.</div>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>Teljeskörűség szerint</h3><p style="margin:0"><b>Mintavételes</b> (szúrópróbaszerű) — a pontok egy részére terjed ki. <b>Tételes</b> — minden meghatározott pontra kiterjed; <b>az alappontsűrítés ebbe a kategóriába tartozik</b>.</p></div>
+    <div class="card"><h3>Formai / tartalmi</h3><p style="margin:0"><b>Formai:</b> elkészültek-e az előírt munkarészek, megvannak-e az aláírások és pecsétek, szabályszerűek-e a rajzi munkarészek, elfogadható-e a címlapfelirat. <b>Tartalmi:</b> megfelel-e a munka a hatályos jogszabályoknak és a szakmai szabályzatoknak.</p></div>
+    <div class="card"><h3>Hely szerint</h3><p style="margin:0"><b>Terepi:</b> mérések megismétlése, új és ellenőrző mérések, a kitűzés és pontjelölés vizsgálata; nagytömegű munkánál elengedhetetlen. <b>Irodai:</b> pl. zárt alakzatok szög- vagy vonalas záróhibájának vizsgálata, a mérések más csoportosítása, a hálózat újraszámítása <b>más módszerrel vagy szoftverrel</b>.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>A készítendő és vizsgálatra leadandó munkarészek</h3>
+    <div class="grid g4" style="gap:8px;margin-top:6px">
+      <div class="tblock"><div class="n">1</div><div><b>Koordináta-jegyzék</b></div></div>
+      <div class="tblock"><div class="n">2</div><div><b>Kitűzési jegyzőkönyv</b></div></div>
+      <div class="tblock"><div class="n">3</div><div><b>Pontleírások</b></div></div>
+      <div class="tblock"><div class="n">4</div><div><b>Meghatározási vázlat (terv)</b></div></div>
+      <div class="tblock"><div class="n">5</div><div><b>Mérési jegyzőkönyv</b> tartalomjegyzékkel</div></div>
+      <div class="tblock"><div class="n">6</div><div><b>Számítási jegyzőkönyv</b> tartalomjegyzékkel</div></div>
+      <div class="tblock"><div class="n">7</div><div><b>Műszaki leírás</b></div></div>
+      <div class="tblock"><div class="n">8</div><div><b>Vizsgálati jegyzőkönyv</b> a belső vizsgálatról</div></div>
+    </div>
+    <p style="margin:14px 0 0"><b>Pontleírás.</b> Először az állandósítás után, a terepen készül a piszkozati példány (<i>impurum</i>), a számítást követően a <b>végleges (tisztázati)</b> változat. Két része van: a <b>szöveges adatok</b> és a <b>helyszínrajz</b>. A vízszintes koordinátákat <b>cm élességgel</b> adjuk meg, először az EOV-ben, majd a munkaterületen használatos más rendszerekben. Vasbetonlappal, védművel ellátott kőnél az <b>anyapont, a földalatti jel és a fejelőkő magasságát is</b> meg kell adni; magaspontnál külön a magaspont vonatkoztatási pontjának és az esetleg állandósított magassági alappontnak a magasságát.</p>
+    <p style="margin-bottom:0"><b>A helyszínrajz</b> célja, hogy a mikrokörnyezetben valóban megtaláljuk a pontjelet. Belterületen — sok tájékozódási objektummal — csak a legszűkebb környezetet vázoljuk; külterületen a <b>megközelítés rajzi leírására</b> kell törekedni. A bemérés <b>ívmetszéssel</b> (három hosszadat, jó geometriával) vagy <b>ortogonálisan</b> (abszcissza + ordináta, ellenőrzésként átlós méret) történhet. A hosszméretek élessége a tereptárgy azonosíthatóságától függ (cm, dm vagy m); az állandósított <b>őrcsapoktól mért távolságokat mm élességgel</b> adjuk meg, mert ezek a pont helyreállítását is szolgálják. A helyszínrajz mindig <b>északra tájolt</b>.</p>
+  </div>
+</section>
+
+<!-- ============ 9. PONTOSSÁGI MÉRŐSZÁMOK ============ -->
+<section>
+  <h2><span class="num-badge">9</span> Megbízhatósági és pontossági mérőszámok</h2>
+
+  <p style="margin-top:0">A kiegyenlített hálózat végeredményeként megkapjuk a mérési eredmények <b>javításait</b>, az új pontok koordinátáit (<i class="v">X</i>, <i class="v">Y</i>), a <b>koordináta-középhibákat</b> (<i class="v">m<sub>X</sub></i>, <i class="v">m<sub>Y</sub></i>) és a <b>kovarianciát</b> (<i class="v">c<sub>XY</sub></i>).</p>
+
+  <figure style="margin-top:14px">
+    <svg viewBox="0 0 680 240" role="img" aria-label="Talpponti görbe, hibaellipszis, ponthiba és közepes ponthiba">
+      <g font-family="Georgia">
+      <text x="20" y="18" font-size="10.5" fill="#132229" font-weight="bold">A KÖZÉPHIBA IRÁNYFÜGGÉSE — TALPPONTI GÖRBE ÉS HIBAELLIPSZIS</text>
+      <!-- tengelyek -->
+      <line x1="200" y1="130" x2="200" y2="36" stroke="#3B4E57" stroke-width="1"/>
+      <line x1="120" y1="130" x2="300" y2="130" stroke="#3B4E57" stroke-width="1"/>
+      <text x="192" y="32" font-size="10" fill="#3B4E57">x</text><text x="304" y="134" font-size="10" fill="#3B4E57">y</text>
+      <!-- hibaellipszis -->
+      <ellipse cx="200" cy="130" rx="74" ry="40" fill="#B31E38" fill-opacity=".12" stroke="#B31E38" stroke-width="2.2" transform="rotate(-24 200 130)"/>
+      <!-- talpponti gorbe -->
+      <ellipse cx="200" cy="130" rx="66" ry="34" fill="none" stroke="#1E5F86" stroke-width="1.6" stroke-dasharray="5 3" transform="rotate(-24 200 130)"/>
+      <!-- a es b -->
+      <line x1="200" y1="130" x2="268" y2="100" stroke="#B31E38" stroke-width="2.4"/>
+      <text x="248" y="94" font-size="11" fill="#B31E38" font-weight="bold">a = m max</text>
+      <line x1="200" y1="130" x2="216" y2="94" stroke="#2C6B50" stroke-width="2.4"/>
+      <text x="196" y="86" font-size="11" fill="#2C6B50" font-weight="bold">b = m min</text>
+      <path d="M236,130 A 36 36 0 0 0 226 114" fill="none" stroke="#9A741B" stroke-width="1.4"/>
+      <text x="240" y="150" font-size="11" fill="#9A741B" font-weight="bold">φ</text>
+      <text x="120" y="190" font-size="9.5" fill="#1E5F86">szaggatott: talpponti görbe</text>
+      <text x="120" y="204" font-size="9.5" fill="#B31E38">folytonos: hibaellipszis</text>
+      <text x="120" y="218" font-size="9.5" fill="#9A741B">φ: a legnagyobb középhiba irányszöge</text>
+      <!-- keplet doboz -->
+      <rect x="356" y="40" width="304" height="180" fill="#132229" fill-opacity=".05" stroke="#A8B8BC"/>
+      <text x="372" y="62" font-size="10.5" fill="#132229" font-weight="bold">A KÉT ÖSSZEVONT MÉRŐSZÁM</text>
+      <text x="372" y="88" font-size="11" fill="#B31E38" font-weight="bold">ponthiba</text>
+      <text x="372" y="108" font-size="13" fill="#132229">m P = √( m x² + m y² ) = √( a² + b² )</text>
+      <text x="372" y="126" font-size="9.5" fill="#3B4E57">bármely irányú középhibánál nagyobb</text>
+      <text x="372" y="152" font-size="11" fill="#2C6B50" font-weight="bold">közepes ponthiba</text>
+      <text x="372" y="172" font-size="13" fill="#132229">m K = √( (a² + b²) / 2 )</text>
+      <text x="372" y="190" font-size="9.5" fill="#3B4E57">a vele rajzolt kör területe megegyezik</text>
+      <text x="372" y="202" font-size="9.5" fill="#3B4E57">a talpponti görbe területével</text>
+      </g>
+    </svg>
+    <figcaption>A hibaellipsziseket a hálózat meghatározási vázlatán, a rajztól eltérő, alkalmas méretarányban (M = 1:1, 1:2) szokás ábrázolni.</figcaption>
+  </figure>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>Miért nem elég a két koordináta-középhiba?</h3>
+      <p style="margin-top:0">Ha csak <i class="v">m<sub>X</sub></i>-et és <i class="v">m<sub>Y</sub></i>-t használnánk egy 2D pont jellemzésére, az <b>nem fejezné ki a két koordináta kapcsolatát</b>, ráadásul a koordináta-középhibák nagysága <b>függ a koordináta-rendszer felvételétől</b>. Ezért mutatjuk ki minden irányban a középhibát — így jutunk a <b>talpponti görbéhez</b> —, majd megkeressük a legnagyobb (<i class="v">a</i>) és legkisebb (<i class="v">b</i>) középhibát és a legnagyobb irányszögét (<i class="v">φ</i>). Az <i class="v">a</i> és <i class="v">b</i> értékekből szerkeszthető ellipszis a pont <b>hibaellipszise</b>.</p>
+      <p style="margin-bottom:0">A <b>ponthiba</b> bevezetését az indokolja, hogy a pontot <b>egyetlen mérőszámmal</b> jellemezzük. Mivel a ponthiba mindig nagyobb, mint a bármely irányban számított középhiba — tehát indokolatlanul nagy —, vezették be a <b>közepes ponthibát</b>.</p>
+    </div>
+    <div class="card">
+      <h3>Relatív hiba és Ferrero-féle szögközéphiba</h3>
+      <p style="margin-top:0"><b>Relatív hiba (<i class="v">R</i>):</b> egyetlen távolság- vagy iránymérésre egyértelmű — az <i class="v">E</i> eltérés és a <i class="v">t</i> hossz hányadosa, amit valódi törtként, 1-es számlálóval szokás megadni:</p>
+      <div class="eq"><i class="v">R</i> = <span class="frac"><span><i class="v">E</i></span><span><i class="v">t</i></span></span> &nbsp;&nbsp;pl.&nbsp;&nbsp; <span class="frac sm"><span>0,02 m</span><span>500 m</span></span> = <span class="frac sm"><span>1</span><span>25 000</span></span> = 40 ppm</div>
+      <p class="small">Egy egész hálózatra nem egyértelmű az értelmezés: vehetjük az egyes relatív hibák átlagát, vagy előbb a javítások átlagát, majd azt eloszthatjuk a hosszak átlagával.</p>
+      <p style="margin-bottom:0"><b>Ferrero-féle középhiba:</b> irányméréses hálózatok pontosságának jellemzésére. Kiszámítják minden háromszög <i class="v">ε</i> szögzáróhibáját — a <b>gömbi szögfölösleget is figyelembe véve</b> —, majd ebből vezetnek le egy középhiba jellegű mennyiséget (<i class="v">n</i> = a háromszögek darabszáma):</p>
+      <div class="eq" style="margin-bottom:0"><i class="v">m</i> = √( <span class="frac"><span>[<i class="v">ε</i><i class="v">ε</i>]</span><span>3<i class="v">n</i></span></span> )</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. TÖRTÉNET ============ -->
+<section>
+  <h2><span class="num-badge">10</span> A hazai vízszintes hálózatok rövid története</h2>
+
+  <p style="margin-top:0">A háromszögelés módszerét a holland <b>Snellius</b> alkalmazta először; országos háromszögelést először Württembergben végeztek. Magyarországon <b>Mikoviny Sámuel</b> alkalmazott először háromszögelést; nagyobb, összefüggő háromszögelés katonai térképezés céljából <b>1807</b>-ben kezdődött.</p>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="tblock"><div class="n">I</div><div><b>I. országos vízszintes hálózat (1859–1907)</b>
+      A Bécsi Katonai Földrajzi Intézet katonatisztjei építették, a Monarchia minden országára kiterjedt. A klasszikus elvek szerint először <b>30–50 km-es háromszögláncolatot</b> hoztak létre, majd azon belül <b>kitöltő hálózatot</b>.
+      <p class="small" style="margin-bottom:0"><b>Problémái:</b> a munkálatok közel 50 évig elhúzódtak, a számítás részenként történt, így a <b>csatlakozásoknál törések</b> keletkeztek. A pontok síkkoordinátáit több rendszerben számították; <b>Fasching Antal</b> javaslatára három ferdetengelyű <b>érintő hengervetületet</b> (HKR, HÉR, HDR) vezettek be a magyarországi Gauss-gömbre — céljuk csak a vetületi torzulások mérséklése volt.</p></div></div>
+    <div class="tblock"><div class="n">II</div><div><b>II. országos vízszintes hálózat (1925–1939)</b>
+      Az első világháborút követően, az új területű, önálló Magyarországon <b>1925-ben</b> indult egy önálló magyar háromszögelési hálózat kiépítése.
+      <p class="small" style="margin-bottom:0">Ez azonban <b>soha nem fejeződött be</b>: 1939-ben abbamaradt, mert közbejött a második világháború. Mérési jegyzőkönyveit később, a III. hálózat merevítő láncolatához felhasználták.</p></div></div>
+    <div class="tblock"><div class="n">III</div><div><b>III. országos vízszintes hálózat — az EOVA</b>
+      <b>1948–1952:</b> az országhatár mentén körbefutó, elsőrendű háromszögekből álló láncolat, a Duna–Tisza közén <b>merevítő láncolattal</b> összekötve (ennek szögméréseit a két háború közötti hálózat jegyzőkönyveiből vették át).
+      <p class="small" style="margin-bottom:0">A hierarchiából <b>kimaradtak a másodrendű pontok</b>: a magyar felsőrendű vízszintes hálózat csak <b>elsőrendű és harmadrendű</b> pontokból áll. A harmadrendű kitöltő hálózatból kiválasztott <b>domináns pontok</b> közötti törésszögeket az eredeti mérésekből vezették le.</p></div></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>A második szakasz és a HD72</h3>
+    <p style="margin-top:0">Az 1960-as években megjelentek a <b>fizikai távmérők</b>, így több elsőrendű oldal hosszát közvetlenül meg lehetett mérni. Felülvizsgálták és áttervezték az addigi I–III. rendű hálózatot, a követelményeknek meg nem felelő adatokat újra meghatározták. A hálózat véglegesnek tekintett, <b>önálló kiegyenlítéssel</b> végzett számítása <b>1970 és 1973 között</b> történt.</p>
+    <p>Eredetileg úgy gondolták, hogy az alapfelület a <b>Kraszovszkij</b>-ellipszoid, a vetület a <b>Gauss–Krüger</b> lesz — a koordináták titkosítása miatt ez végül csak a katonai térképekre és vonatkoztatási rendszerre valósult meg.</p>
+    <p style="margin-bottom:0"><b>1972-ben</b> új, polgári célú geodéziai alapokat hoztak létre; a kezdeményezés és az irányítás <b>Joó István</b> nevéhez fűződik. Bevezették a katonai felhasználástól elkülönülő <b>IUGG67 ellipszoidot</b> és az <b>Egységes Országos Vetületet (EOV)</b> — ferdetengelyű, metsző hengervetület, amelyre a <b>kettős vetítés</b> elvét alkalmazva számítják a síkkoordinátákat. A mai magyar polgári vonatkoztatási rendszer rövid jelölése <b class="hl">HD72</b>: az IUGG67 alapfelület + az új felsőrendű vízszintes alaphálózat az 1972. évi kiegyenlítés szerinti ellipszoidi koordinátáival + az EOV a hozzá tartozó síkkoordinátákkal.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>A negyedrendű alappontlétesítés (1950-es évek – 1993)</h3>
+    <p style="margin-top:0">Célja az volt, hogy az országot egyenletesen lefedjék egy olyan sűrű hálózattal, amely a további mérési és kitűzési feladatokat kiszolgálja: átlagosan <b>1–2 km</b>-enként található negyedrendű pont. A másik cél a <b>„jó meghatározás”</b>: a meghatározó irányok egyenletes eloszlása, jó geometria, pontonként legalább <b>2–3 fölös mérés</b>. Két szakaszt különböztetünk meg: (1) a „régi” hálózatban végzett <b>helyi pontsűrítések</b>; (2) az <b>egységes, összefüggő országos hálózat</b> kialakítása. A negyedrendű főpontokat a harmadrendű háromszögek <b>súlypontja</b> közelében jelölték ki, mérésükre a harmadrendű iránymérésel egyidőben került sor.</p>
+    <table style="margin-top:10px">
+      <thead><tr><th style="width:26%">Időszak</th><th>Jellemző technológia</th></tr></thead>
+      <tbody>
+        <tr><td>a kezdetektől az <b>1960-as évek közepéig</b></td><td><b>irányméréses háromszögelés</b> — ehhez tetemes jelépítés kellett; 1963-ig <b>fajeleket</b> (élőfát) is használtak, innen a „fajeles rajon” elnevezés. A fajel külpontosságát a kőhöz képest mérni kellett, és az élőfa mozgása bizonytalanná tette az azonosítást. Jelrudakat (tokos póznákat) is alkalmaztak, de ezek sem tekinthetők szabatos jelnek.</td></tr>
+        <tr><td><b>1965-től</b> (a távmérők megjelenése)</td><td>a <b>vegyes hálózat</b> egy speciális alakzata, a <b>hosszúoldalú sokszögelés</b> vált jellemzővé: jól követte a vonalas létesítményeket, csak a következő sokszögpontra kellett összelátás. Sokszögelési <b>csomópontokat és csomópontrendszereket</b> alakítottak ki, hogy a kerethibák és mérési hibák területre oszoljanak el.</td></tr>
+        <tr><td>az <b>1970-es évek végétől / 1980-as évek</b></td><td>a mérőlétrák megjelenésével <b>távméréses (valójában vegyes) hálózatok</b> lettek meghatározóak — a távmérés mellett az iránymérésnek is megmaradt a szerepe.</td></tr>
+        <tr><td>a <b>90-es évek elejétől</b></td><td>a <b>GPS-technika</b> megjelenése felgyorsította a negyedrendű pontmeghatározást (a megnövekedett külterületi területosztások miatt nagy szükség is volt rá), és teljessé tette az országos vízszintes hálózat kiépítését.</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin:10px 0 0"><b>Rendszerváltások a számításban:</b> <b>1958 előtt</b> a „régi” hálózatra támaszkodva, a munkaterület elhelyezkedésétől függően <b>sztereografikus</b> vagy <b>HKR / HÉR / HDR</b> rendszerben folyt a meghatározás; <b>1958-tól</b>, az új felsőrendű hálózat kiegyenlítése után, annak <b>Gauss–Krüger</b> vetületi koordinátáit használták adott pontként.</p>
+  </div>
+</section>
+
+<!-- ============ 11. PONTSZÁMOZÁS ============ -->
+<section>
+  <h2><span class="num-badge">11</span> A vízszintes alappontok számozási rendszere</h2>
+
+  <p style="margin-top:0">A számozás az <b>EOTR térképrendszerhez</b> kapcsolódik. A felsőrendű pontok és a negyedrendű főpontok számozásának alapja az <b>1:50 000</b>-es szelvény, a negyedrendűeké az <b>1:25 000</b>-es, az ötödrendű és felmérési alappontoké pedig az <b>1:4000</b>-es szelvény.</p>
+
+  <table style="margin-top:14px">
+    <thead><tr><th style="width:22%">Rendűség</th><th>A pontszám képzése</th><th style="width:20%">Példa</th></tr></thead>
+    <tbody>
+      <tr><td><b>elsőrendű</b></td><td>50 000-es szelvényszám + <b>001–009</b></td><td>54–2001</td></tr>
+      <tr><td><b>harmadrendű</b></td><td>50 000-es szelvényszám + <b>011–049</b></td><td>54–3011</td></tr>
+      <tr><td><b>negyedrendű főpont</b></td><td>50 000-es szelvényszám + <b>051–099</b></td><td>54–4051</td></tr>
+      <tr><td><b>negyedrendű</b></td><td>25 000-es szelvényszám + <b>01–99</b>, vagy a 25 000-es szelvényszám <b>4-gyel növelve</b> + 01–99</td><td>54–4389<br>54–4701</td></tr>
+      <tr><td><b>ötödrendű</b></td><td>4000-es szelvényszám + <b>50–99</b></td><td>54–432 519 50</td></tr>
+      <tr><td><b>felmérési</b></td><td>4000-es szelvényszám + <b>500–999</b></td><td>54–432 519 500</td></tr>
+      <tr><td><b>iránypont</b></td><td>az anyapont pontszáma + az <b>ábécé kisbetűje</b></td><td>54–2001a</td></tr>
+      <tr><td><b>levezetett pont</b></td><td>az anyapont pontszáma + <b>alátörés</b> + 1 (első állandósításkor)</td><td>54–252/1</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>Amit a szelvényszámból ki lehet olvasni</h3>
+      <ul style="margin-top:0;margin-bottom:0">
+        <li>Az EOTR-szelvényszámban csak <b>1, 2, 3, 4</b> számjegyek szerepelhetnek — kivéve a 100 000-es szelvényszámot, amely a sorok és oszlopok 1–11 közötti sorszámaiból áll, és kivételesen háromjegyű is lehet (az ország ÉK-i részén).</li>
+        <li>A negyedrendűnél magasabb rendű alappontok számának <b>negyedik számjegye mindig 0</b>; az elsőrendűeknél a <b>harmadik számjegy is 0</b>.</li>
+        <li>A negyedrendű pontszám a 25 000-es szelvényszámhoz kötött: a számozást a meglévő szelvények számai <b>után folytatták</b> — 54–4199 után 54–4501, 54–4299 után 54–4601, 54–4399 után 54–4701, 54–4499 után 54–4801. Ha a <b>negyedik számjegy 4-nél nagyobb</b>, akkor tudjuk, hogy ilyen „folytatólagos” számról van szó.</li>
+        <li>A negyedrendű pontok számozását <b>északról dél felé</b> haladva végezték.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Levezetett pontok és őrhálózat</h3>
+      <p style="margin-top:0">A levezetett pont száma mindig az <b>anyapont pontszámával</b> kezdődik, majd alátörés és — az első létesítéskor — arab <b>1</b>-es következik. Ha a pont elpusztul és pótolják vagy áthelyezik, az 1 helyére <b>2</b>, majd <b>3</b> kerül.</p>
+      <p style="margin-bottom:0">A magaspontnak <b>csak egy</b> levezetett pontja van; az őrhálózat többi, földalatti állandósítású pontját <b>római számmal</b> jelölik. Az általunk létrehozott ötödrendű és felmérési alappontoknak a végleges pontszámot az illetékes <b>megyei földhivatal</b> adja, az EOTR 1:4000-es szelvény-koordinátajegyzékek nyilvántartása alapján.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. VIZSGAVÁZ ============ -->
+<section>
+  <h2><span class="num-badge">12</span> A felelet váza</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>A gondolatmenet</h3>
+      <ul style="margin-top:0;margin-bottom:0">
+        <li><b>Hat munkaszakasz</b> felsorolása — ez a tétel gerince.</li>
+        <li><b>Irodai előkészítés:</b> adatgyűjtés (mit, honnan), koordináta-jegyzék csoportosítási rendje, meghatározási terv és a <b>négyféle irány</b> jelölése.</li>
+        <li><b>Kitűzés elvei:</b> általános + negyedrendű + felmérési szempontok.</li>
+        <li><b>Helyszíni előkészítés:</b> adott pontok azonossága, magaspont levetítése, kettős (poláris + ortogonális) ellenőrzés.</li>
+        <li><b>Állandósítás:</b> ideiglenes jelek, a kő és a földalatti jel <b>egy függőlegesben</b>.</li>
+        <li><b>Mérés:</b> iránysorozat / forduló, a negyedrendű 4″-es szabályok, külpontossági elemek, majd a <b>redukciók lánca</b>.</li>
+        <li><b>Számítás:</b> pontonkénti vs. együttes kiegyenlítés — a táblázat hét sora.</li>
+        <li><b>Vizsgálat:</b> három szint, „megtűrt hibák száma nulla”, munkarészek.</li>
+        <li><b>Mérőszámok:</b> hibaellipszis → ponthiba → közepes ponthiba → relatív hiba → Ferrero.</li>
+        <li><b>Történet és pontszámozás</b> röviden, a végén.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Számok, amiket érdemes fejből tudni</h3>
+      <div class="kv" style="display:grid;grid-template-columns:auto 1fr;border:1px solid var(--line)">
+        <div>fordulók száma</div><div>I. rendű 12 · III. rendű 8 · IV. rendű főpont 4 · IV. rendű 2 · V. rendű és felmérési 1</div>
+        <div>iránymérés eltérése</div><div>≤ 4″ (fordulók között és kezdő–záróirány)</div>
+        <div>limbuszkör elforgatás</div><div>180°/n → két fordulónál 0°00′ és 90°00′</div>
+        <div>teodolit</div><div>IV. rendű: 1″ · V. rendű: 6″</div>
+        <div>távmérő (előírás)</div><div>10 mm + 6 ppm; ma 1–5 mm + 1–3 ppm</div>
+        <div>alapfelület sugara</div><div>R = 6 378 000 m</div>
+        <div>EOV méretaránytényező</div><div>m₀ = 0,99993; kezdővonal x = 200 000 m</div>
+        <div>negyedrendű pontsűrűség</div><div>átlagosan 1–2 km</div>
+        <div>fölös mérés / új pont</div><div>negyedrendűnél 3–4 (min. 2–3)</div>
+        <div>EOVA számítása</div><div>1970–1973 · HD72 / EOV: 1972 · IUGG67</div>
+        <div>I. hálózat</div><div>1859–1907 · II.: 1925–1939 · IV. rendű: 1950-es évek–1993</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><span class="k">Tárgy / tétel</span>Geoinformatikai alkalmazások — 2. tétel</div>
+  <div><span class="k">Kulcsszavak</span>hat munkaszakasz · tájékozó/külső/belső irány · forduló · 4″ · redukciólánc · R = 6 378 000 m · m₀ = 0,99993 · hibaellipszis · Ferrero · EOVA / HD72 · EOTR-pontszámozás</div>
+  <div><span class="k">Tartalomellenőrzés</span>A tétel a Záróvizsga Tematika 2. pontjának összes elvárt elemét lefedi: a munkafolyamatok (irodai és helyszíni előkészítés, állandósítási módok, mérés, kiegyenlítés, vizsgálat, munkarészek), a megbízhatósági mérőszámok értelmezése, a pontossági mérőszámok, a hazai vízszintes hálózatok története és a pontszámozás elve. Az adatok a kidolgozott államvizsga-tételsorral egyeznek; a vetületi javítás képlete az EOV metsző hengervetület m₀ = 0,99993 méretaránytényezőjével van felírva.</div>
+</footer>
+
+<nav class="pagenav bottom"><a class="home" href="index.html">&#8962; Tételsor</a><span class="where">Geoinformatikai alkalmazások · 2. tétel</span><span class="spacer"></span><a href="alkalmazasok-01-gnss-alappontsurites.html" rel="prev">&#8592; 1. tétel — GNSS-alappontsűrítés</a><a href="alkalmazasok-03-magassagi-alappontsurites.html" rel="next">3. tétel — Magassági alappontsűrítés &#8594;</a></nav>
+
+
+</div>
+</body>
+</html>
