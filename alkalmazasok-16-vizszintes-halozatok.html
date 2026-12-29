@@ -549,6 +549,25 @@ footer .k{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:10px;let
 </div>
 </section>
 
+<section class="felelet" id="felelet" style="max-width:46em;font-size:17px;line-height:1.7;break-inside:auto">
+  <h2>Így felelnék: a teljes felelet szóban</h2>
+  <p>A tételem a mérnökgeodéziai vízszintes hálózatokról szól, ezen belül a szabad és a beillesztett hálózatokról, valamint az országos hálózatba való bekapcsolásról.</p>
+  <p>Ezeknek a hálózatoknak az a célja, hogy egy építmény tervezéséhez, kitűzéséhez, a kivitelezés ellenőrzéséhez és a későbbi mozgásvizsgálathoz egységes, nagyon pontos alapot adjanak. A hálózat általában három szintből áll. Az alaphálózat a legpontosabb. A felmérési hálózat a tervezést megelőző felméréshez kell. A kitűzési hálózat pedig a tervek terepi megvalósításához. A hálózatnak a beruházás teljes területét le kell fednie, és fontos, hogy legyenek fölös mérések, mert enélkül nem lehet a hibákat kiszűrni.</p>
+  <p>A hálózat alakját a létesítményhez igazítjuk. Ipartelepnél, lakóparknál derékszögű, négyzethálós hálózatot használunk, amely párhuzamos az épületek tengelyeivel. Vonalas létesítménynél, például útnál, vasútnál vagy metrónál nyújtott sokszögvonalat. Nagyobb területen átlós négyszögekből álló hálózatot, mert ennek sok a fölös mérése és erős a geometriája.</p>
+  <p>A pontokat olyan helyre kell tenni, ahol az építkezés alatt és utána is megmaradnak. Földi pontnál fagyhatár alá alapozott vasbeton pillért vagy betonozott vascsövet használunk, lehetőleg kényszerközpontosító talppal. Épületen falicsapot, konzolt vagy tetőjelet. Fontos a föld alatti és föld feletti kettős megjelölés, és az, hogy a pontot őrpontokkal is biztosítsuk.</p>
+  <p>A mérés ma szinte mindig mérőállomással történik, amely egyszerre mér irányt és távolságot. Az ilyen hálózatot vegyes hálózatnak nevezzük. Az irányokat több fordulóban mérjük, a távolságokat oda-vissza, meteorológiai és műszerállandó javítással.</p>
+  <p>A mért ferde távolságot először vízszintesre számítjuk. Ha az országos rendszerbe akarunk számítani, akkor még két redukció következik. Az alapfelületi redukció a tengerszint feletti magasság miatt kell, a vetületi redukció pedig azért, mert az EOV torzítja a hosszakat.</p>
+  <p>Itt jön a tétel kulcsgondolata. Az építkezésen elvárás, hogy ami a terven száz méter, az a terepen mérőszalaggal is pontosan száz méter legyen. Az EOV-ban ez nem teljesül. Budapesten például a vetületi torzulás körülbelül mínusz hét centiméter kilométerenként. Egy kilométeres csarnoknál ez már komoly kitűzési hiba lenne. Ezért a mérnökgeodéziában gyakran elhagyják az alapfelületi és a vetületi redukciót, és helyi, egy az egyhez méretarányú koordináta-rendszert használnak.</p>
+  <p>Ebből adódik a kétféle hálózat.</p>
+  <p>A szabad vagy önálló hálózatot saját, helyi rendszerben számítjuk. Felveszünk egy kezdőpontot és egy kezdőirányt, a méretarányt pedig a saját távméréseink adják. Előnye, hogy a belső geometriája feszültségmentes, az országos hálózat hibái nem rontják el, és közvetlenül használható a kitűzéshez. Hátránya, hogy a koordinátái nem illeszkednek az EOV-hoz, tehát az ingatlan-nyilvántartásba közvetlenül nem vihetők be.</p>
+  <p>A beillesztett vagy kötött hálózatot az országos alappontokhoz kényszerítjük, és ezeket hibátlannak tekintjük. Előnye, hogy azonnal EOV-koordinátákat kapunk. Hátránya, hogy az országos pontok közötti centiméteres vagy akár deciméteres kerethibákat rákényszerítjük a milliméter pontos hálózatunkra, és ez eltorzítja a belső geometriáját.</p>
+  <p>A gyakorlatban sokszor mindkettőre szükség van: a kivitelezés a szabad hálózatban folyik, a hatósági célokra pedig utólag átszámítják EOV-ba. Ehhez be kell kapcsolni a hálózatot az országos rendszerbe. Ennek a módja a közös pontok számától függ.</p>
+  <p>Ha nincs közös pont, az a legnehezebb eset. Ilyenkor a helyi hálózatból sokszögeléssel, tájékozó irányokkal vagy GNSS-méréssel ki kell nyúlni a legközelebbi országos pontokig, és azokat be kell mérni.</p>
+  <p>Ha egy közös pont van, akkor az eltolás ismert, de az elfordulás még nem. Ezért erről a pontról legalább három-négy tájékozó irányt mérünk távolabbi országos pontokra. A méretarányt a saját távméréseink adják.</p>
+  <p>A legjobb eset az, ha több közös pont van, legalább kettő, de inkább három-négy. Ilyenkor Helmert-transzformációval számolunk. Ennek négy paramétere van: két eltolás, egy elforgatás és egy méretarány-tényező, és ezeket a legkisebb négyzetek elvével határozzuk meg. Ha a maradék ellentmondások nagyok, a hibákat szét lehet osztani, vagy polinomos, illetve rácsos módszerrel lehet finomítani.</p>
+  <p>Összefoglalva: a mérnöki munkának belső pontosságra van szüksége, a nyilvántartásnak viszont országos koordinátákra. Ezért a legjobb megoldás általában a szabad hálózat, amelyet utólag transzformálunk az országos rendszerbe úgy, hogy a belső geometriája megmarad.</p>
+</section>
+
 <footer>
   <div><span class="k">Tárgy / tétel</span>Geoinformatikai alkalmazások — 16. tétel</div>
   <div><span class="k">Kulcsszavak</span>vegyes hálózat · D_v = D_f·sin ζ · −D_v·H_k/R · −7 cm/km · 1:1 szabad hálózat · kerethiba · Helmert 4 paraméter</div>

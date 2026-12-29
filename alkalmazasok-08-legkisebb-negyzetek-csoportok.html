@@ -442,6 +442,28 @@ footer .k{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:10px;let
 </div>
 </section>
 
+<section class="felelet" id="felelet" style="max-width:46em;font-size:17px;line-height:1.7;break-inside:auto">
+  <h2>Így felelnék: a teljes felelet szóban</h2>
+  <p>A tételem a legkisebb négyzetek elvéről és a hat fő kiegyenlítési csoportról szól.</p>
+  <p>Kiegyenlítésre akkor van szükség, ha több mérésünk van, mint amennyi feltétlenül kell. A mérési hibák miatt ezek ellentmondanak egymásnak. A kiegyenlítés alapelve az, hogy a megjavított mérések teljesítsék a geometriai vagy fizikai feltételeket, miközben a javítások súlyozott négyzetösszege a lehető legkisebb. Ezt nevezzük a legkisebb négyzetek elvének. Képletben a javításvektor transzponáltja, szorozva a súlymátrixszal és a javításvektorral, legyen minimális.</p>
+  <p>A megoldásnak öt matematikai lépése van.</p>
+  <p>Először felírjuk az egyenleteket, amelyek a mérések és a keresett mennyiségek kapcsolatát írják le. Ez a funkcionális modell.</p>
+  <p>Másodszor, ha ezek nem lineárisak, Taylor-sorral linearizáljuk őket. Ehhez előzetes értékeket veszünk fel, és csak az első deriváltakat tartjuk meg. Szemléletesen a görbét az érintőjével helyettesítjük. Mivel ez csak a kezdőérték közelében jó közelítés, jó előzetes érték és általában iteráció kell.</p>
+  <p>Harmadszor megkeressük a minimumot: a négyzetösszeg deriváltját egyenlővé tesszük nullával.</p>
+  <p>Negyedszer, ha szigorú feltételeink is vannak, akkor feltételes szélsőértéket keresünk. Ehhez Lagrange-féle multiplikátorokat vezetünk be, amelyeket a geodéziában korrelátáknak hívunk. Minden feltételhez egy korreláta tartozik.</p>
+  <p>Ötödször felállítjuk és megoldjuk a normálegyenleteket, mátrixszámítással.</p>
+  <p>A kiegyenlítési feladatokat hat csoportba soroljuk. Három kérdés dönti el, melyikbe tartozik egy feladat. Vannak-e ismeretlen paraméterek? Van-e feltétel a mérések között? És van-e kényszer a paraméterek között?</p>
+  <p>Az első csoport az egyetlen mennyiségre vonatkozó, közvetlen, ismételt mérések. Itt a megoldás az átlag, vagy különböző megbízhatóság esetén a súlyozott átlag. Ismeretlen paraméter és feltétel sincs.</p>
+  <p>A második csoport a közvetett mérések kiegyenlítése, ez a leggyakoribb. A keresett paramétereket nem tudjuk közvetlenül megmérni, például egy pont koordinátáit, de mérünk olyan mennyiségeket, amelyek ezektől függenek, például szögeket és távolságokat. Az egyenlet: a javítás egyenlő az A mátrix szorozva a paraméterek javításával, plusz a tisztatag. Az A az alakmátrix, amely a parciális deriváltakat tartalmazza. A tisztatag a számított és a mért érték különbsége.</p>
+  <p>A harmadik csoport a feltételes mérések kiegyenlítése. Itt csak mérések vannak, ismeretlen paraméter nincs, de a mérések között szigorú feltétel áll fenn. A legegyszerűbb példa a háromszög, amelynek a szögösszege száznyolcvan fok, vagy a zárt szintezési poligon, ahol a magasságkülönbségek összege nulla. Az egyenlet: a B mátrix szorozva a javításokkal, plusz a záróhiba egyenlő nullával. Itt már megjelennek a korreláták.</p>
+  <p>A negyedik csoport a közvetett mérések kiegyenlítése kényszerfeltételekkel. Ez a második csoport bővítése: a paraméterek között is van szigorú kapcsolat, például két új pont távolsága rögzített. A mérési egyenletek mellé tehát egy külön kényszeregyenlet is kerül, amelyben a C mátrix szerepel.</p>
+  <p>Az ötödik csoportban a mérések és az ismeretlen paraméterek közös egyenletben szerepelnek. Itt tehát az A és a B mátrix is megjelenik ugyanabban az egyenletben, és egyszerre keressük a mérések javítását és a paraméterek javítását.</p>
+  <p>A hatodik csoport a legáltalánosabb. Ez az ötödik csoport kiegészítve a paraméterek közötti kényszerfeltételekkel, tehát mind a három mátrix szerepel benne.</p>
+  <p>Ezt nagyon könnyű megjegyezni a mátrixok betűjelével. Az A mátrix mindig a paraméterekhez tartozik, a B a mérésekhez, a C pedig a paraméterek közötti kényszerhez. A korreláta mindig ott jelenik meg, ahol feltételi egyenlet van, tehát a harmadik, negyedik, ötödik és hatodik csoportban.</p>
+  <p>A gyakorlatban a második csoporttal találkozunk a legtöbbször. Ezen alapul a hálózatkiegyenlítés és a GNSS-vektorok feldolgozása is, mert jól programozható. A harmadik csoport akkor kényelmes, ha kevés a feltétel, például egyetlen háromszögnél.</p>
+  <p>Összefoglalva: mind a hat csoportnak ugyanaz az alapelve, a javítások súlyozott négyzetösszegének minimuma. Csak abban különböznek, hogy vannak-e paraméterek, feltételek és kényszerek, és ez dönti el, milyen egyenleteket írunk fel.</p>
+</section>
+
 <footer>
   <div><span class="k">Tárgy / tétel</span>Geoinformatikai alkalmazások — 8. tétel</div>
   <div><span class="k">Kulcsszavak</span>vᵀPv = min · korreláta · v = Ax + l · Bv + d = 0 · Cx + w = 0 · Ax + Bv + l = 0</div>

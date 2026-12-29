@@ -493,6 +493,25 @@ footer .k{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:10px;let
 </div>
 </section>
 
+<section class="felelet" id="felelet" style="max-width:46em;font-size:17px;line-height:1.7;break-inside:auto">
+  <h2>Így felelnék: a teljes felelet szóban</h2>
+  <p>A tételem a közvetett mérések kiegyenlítéséről szól: a menetéről, a fogalmairól és a pontossági mérőszámairól.</p>
+  <p>A közvetett mérések kiegyenlítése a második kiegyenlítési csoport, és a geodézia leggyakrabban használt számítási modellje. Ezt használjuk hálózatkiegyenlítésnél, GNSS-vektorok feldolgozásánál és regressziószámításnál is. A lényege az, hogy a keresett paramétereket, például egy pont koordinátáit nem tudjuk közvetlenül megmérni. Mérünk viszont olyan mennyiségeket, például irányokat és távolságokat, amelyek ezeknek a paramétereknek ismert függvényei.</p>
+  <p>A mérések száma nagyobb, mint az ismeretlenek száma, tehát a feladat túlhatározott. A kettő különbsége a fölösmérések száma. Ezért van szükség a legkisebb négyzetek szerinti kiegyenlítésre.</p>
+  <p>A folyamat hét lépésből áll, ezeken megyek végig.</p>
+  <p>Az első lépés a közvetítő egyenletek felírása. Ezek azt fejezik ki, hogyan függnek a mért mennyiségek a paraméterektől. Például a távolság a két pont koordinátáiból a Pitagorasz-tétellel számítható.</p>
+  <p>A második lépés az előzetes értékek felvétele. Erre azért van szükség, mert ezek az egyenletek szinte mindig nemlineárisak. A kiegyenlített paraméter az előzetes érték és a számított javítás összege lesz.</p>
+  <p>A harmadik lépés a linearizálás. Taylor-sorba fejtjük az egyenleteket, és csak a lineáris tagokat tartjuk meg. Így kapjuk a javítási egyenletrendszert: v egyenlő A-szor x plusz l. A v a mérések javításainak vektora. Az A az alakmátrix, amely a közvetítő egyenletek parciális deriváltjait tartalmazza. Az x a paraméterek keresett javítása. Az l a tisztatag, vagyis az előzetes értékekből számított és a mért érték különbsége. A mátrix sorainak száma a mérések, oszlopainak száma a paraméterek számával egyezik meg.</p>
+  <p>A negyedik lépés a normálegyenlet felállítása. A feltételünk az, hogy a javítások súlyozott négyzetösszege minimális legyen. A súlyokat a súlymátrix tartalmazza. Ha a mérések függetlenek, ez diagonális mátrix, a főátlójában a súlyokkal, amelyek fordítottan arányosak a középhiba négyzetével. Ha a négyzetösszeg deriváltját nullával tesszük egyenlővé, megkapjuk a normálegyenletet. A normálmátrix az A transzponáltja, szorozva a súlymátrixszal és az A mátrixszal. Ez szimmetrikus, és annyi sora van, ahány paraméter.</p>
+  <p>Az ötödik lépés a megoldás. A paraméterek javítása egyenlő mínusz a normálmátrix inverze szorozva a normálvektorral. A mínusz jel abból következik, hogy a tisztatagot számított mínusz mért értékként írtuk fel. Ha fordítva definiáljuk, az előjel pozitív lesz, de az eredmény ugyanaz.</p>
+  <p>A hatodik lépés az iteráció. Mivel a linearizálás csak közelítés, a kapott javítás sem teljesen pontos. Ezért a javított paramétereket új kezdőértéknek tekintjük, újraszámítjuk az alakmátrixot és a tisztatagot, és megismételjük a számítást. Ezt addig folytatjuk, amíg a javítás egy küszöbérték, például egy tized milliméter alá nem csökken. Ha rossz a kezdőérték, akkor az iteráció lassan vagy egyáltalán nem konvergál, ezért ezeket érdemes jól megválasztani.</p>
+  <p>A hetedik lépés a pontossági mérőszámok kiszámítása. Ezekből kettő igazán fontos.</p>
+  <p>Az első a súlyegység a posteriori, vagyis utólagos középhibája. Ez a mérések tényleges jóságát mutatja. Úgy számítjuk ki, hogy a javítások súlyozott négyzetösszegét elosztjuk a fölösmérések számával, és négyzetgyököt vonunk. Ha ez jóval nagyobb, mint amit a műszer alapján vártunk, akkor vagy durva hiba van a mérésekben, vagy rossz a modell.</p>
+  <p>A második a kiegyenlített paraméterek kovarianciamátrixa. Ehhez először vesszük a normálmátrix inverzét, ezt súlykoefficiens-mátrixnak nevezzük. Ha ezt megszorozzuk a súlyegység középhibájának négyzetével, megkapjuk a kovarianciamátrixot. A főátló elemeinek a négyzetgyöke adja a paraméterek, például a koordináták középhibáit. A főátlón kívüli elemek a paraméterek közötti kapcsolatot mutatják.</p>
+  <p>Van itt egy gyakorlati szempontból nagyon hasznos összefüggés. A súlykoefficiens-mátrix csak a hálózat geometriájától és a súlyoktól függ, a tényleges mérési eredményektől nem. Ezért már a mérés előtt kiszámítható, és hálózattervezésre használható: előre megmondja, milyen pontosság várható.</p>
+  <p>Összefoglalva: a közvetett kiegyenlítés során a mérésekből ismétlődő számítással jutunk el a legvalószínűbb paraméterekhez, és a végén nemcsak koordinátákat kapunk, hanem azok megbízhatóságát is.</p>
+</section>
+
 <footer>
   <div><span class="k">Tárgy / tétel</span>Geoinformatikai alkalmazások — 9. tétel</div>
   <div><span class="k">Kulcsszavak</span>f = n − r · v = Ax + l · vᵀPv = min · N = AᵀPA · x = −N⁻¹n · μ₀ = ±√(vᵀPv/(n−r)) · Cx = μ₀²N⁻¹</div>

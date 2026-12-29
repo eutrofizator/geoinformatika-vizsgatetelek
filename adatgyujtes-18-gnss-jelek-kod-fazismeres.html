@@ -546,6 +546,26 @@ footer .k{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:10px;let
 </div>
 </section>
 
+<section class="felelet" id="felelet" style="max-width:46em;font-size:17px;line-height:1.7;break-inside:auto">
+  <h2>Így felelnék: a teljes felelet szóban</h2>
+  <p>A tételem a GNSS-műholdak jeleinek felépítéséről, valamint a kódméréssel és a fázisméréssel végzett helymeghatározásról szól.</p>
+  <p>A műholdak fedélzetén nagyon pontos atomórák vannak. Ezek adják a stabil frekvenciát és a pontos időt, és ebből állítják elő a sugárzott jelet. Az információt fázismodulációval és kódosztással viszik rá a jelre.</p>
+  <p>A fázismoduláció azt jelenti, hogy a vivőhullám fázisát ugrásszerűen megváltoztatjuk, miközben az amplitúdó és a frekvencia állandó marad. Három típusát említem. A BPSK két fázisállapotot használ, száznyolcvan fok eltéréssel, így egy ugrás egy bitet visz át. A QPSK négy állapotot használ, kilencven fokonként, ez két bit. A nyolcállapotú változat negyvenöt fokonként vált, ez három bit.</p>
+  <p>A kódosztásra azért van szükség, mert az azonos rendszerhez tartozó műholdak azonos frekvencián sugároznak, és a vevőnek meg kell különböztetnie őket. Ezért minden műhold saját, egyedi álvéletlen kódsorozatot kap, ezt hívjuk PRN-kódnak. Kivétel a GLONASSZ hagyományos jele, ahol a műholdak kissé eltérő frekvencián sugároznak.</p>
+  <p>A vevő négy mennyiséget rögzít. Az első a kódtávolság, amelyet pszeudotávolságnak is hívunk. A második a vivőjel fázisa. A harmadik a Doppler-eltolódás, amelyből a sebesség számítható. A negyedik a jel-zaj viszony, amely a jel minőségét mutatja.</p>
+  <p>Nézzük először a kódmérést. A vevő előállítja ugyanazt a kódot, mint a műhold, és megméri, mennyivel van eltolódva a beérkező kód a sajátjához képest. Ez az eltolódás a futási idő. Ha ezt megszorozzuk a fénysebességgel, megkapjuk a távolságot. Ez azonban hibás, mert a vevőben csak egy pontatlanabb kvarcóra van. Ezért nevezzük pszeudotávolságnak. A mért távolság tehát a valódi távolság plusz a fénysebesség és az órahiba szorzata.</p>
+  <p>Az abszolút helymeghatározásnál egyetlen vevővel dolgozunk. Négy ismeretlenünk van: a három koordináta és a vevő órahibája. Ezért legalább négy műholdat kell egyszerre észlelni. A pontosság méteres nagyságrendű.</p>
+  <p>A relatív, vagyis differenciális kódmérésnél egyszerre két ponton mérünk. Az egyik vevő, a bázis ismert ponton áll. Mivel tudja a saját helyét és a műholdét is, ki tudja számítani a valódi távolságot, és ebből megkapja a mérés hibáját. Ezt a korrekciót rádión vagy interneten elküldi a mozgó vevőnek, a rovernek. Azért működik jól, mert a légköri és pályahibák a két, egymáshoz közeli ponton szinte azonosak. Ha a távolság nő, a pontosság romlik.</p>
+  <p>Centiméteres, geodéziai pontosságot csak fázisméréssel lehet elérni. Itt nem a kódot, hanem magát a vivőhullámot használjuk, amelynek a hullámhossza nagyjából húsz centiméter. A vevő a beérkező vivőjel fázisát hasonlítja össze a saját referenciajelével.</p>
+  <p>A nehézség az, hogy a vevő csak a hullám tört részét tudja megmérni, és onnantól számolja a beérkező egész hullámokat. Azt viszont nem tudja, hány egész hullám volt a műhold és a vevő között a mérés kezdetekor. Ezt az ismeretlen egész számot fázis-többértelműségnek, angolul ambiguitásnak nevezzük, a jele N. Ha a jel megszakad, például mert egy fa alá megyünk, a számlálás elvész, és az N értékét újra meg kell határozni. Ez a fázisugrás, angolul cycle slip.</p>
+  <p>A fázismérést mindig relatívan dolgozzuk fel, két vevő adataiból, különbségképzéssel. Három fokozata van.</p>
+  <p>Az egyszeres különbségnél két vevő ugyanabban az időpontban ugyanazt a műholdat méri. A két egyenletet kivonjuk egymásból, és kiesik a műhold órahibája.</p>
+  <p>A kétszeres különbségnél két műholdra képzett egyszeres különbséget vonunk ki egymásból. Ezzel a vevők órahibája is kiesik. Ez a feldolgozás alapegyenlete, mert ebben már csak a koordináták és az N az ismeretlen.</p>
+  <p>A háromszoros különbségnél két időpont kétszeres különbségeit vonjuk ki egymásból. Mivel az N állandó, ez is kiesik. Ez geometriailag kevésbé pontos, viszont nagyon jó a fázisugrások felismerésére és előzetes koordináták számítására.</p>
+  <p>A végén még egy lépés van. A szoftver az N értékét először valós, tört számként becsli meg, ez a float megoldás, amelynek a pontossága deciméteres. Ezután statisztikai módszerrel megkeresi a legvalószínűbb egész számot, ez a fix megoldás. Ettől lesz a helymeghatározás centiméteres. A terepen ezért várjuk meg mindig, hogy a műszer fix megoldást jelezzen.</p>
+  <p>Összefoglalva: a kódmérés egyszerű, gyors és egyértelmű, de csak méteres pontosságú. A fázismérés centiméteres, viszont meg kell hozzá oldani az egész hullámok számának meghatározását, és ehhez legalább két vevő adataira van szükség.</p>
+</section>
+
 <footer>
   <div><span class="k">Tárgy / tétel</span>Geoinformatikai adatgyűjtés — 18. tétel</div>
   <div><span class="k">Kulcsszavak</span>BPSK/QPSK/8-PSK · PRN · R = ρ + c·δ · 4 műhold · N ambiguitás · SD/DD/TD · float vs. fix</div>

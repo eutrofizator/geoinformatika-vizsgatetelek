@@ -504,6 +504,26 @@ footer .k{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:10px;let
 </div>
 </section>
 
+<section class="felelet" id="felelet" style="max-width:46em;font-size:17px;line-height:1.7;break-inside:auto">
+  <h2>Így felelnék: a teljes felelet szóban</h2>
+  <p>A tételem arról szól, hogyan modellezi a térinformatika a valós világot, milyen problémák merülnek fel közben, és mik a GIS fő alkotóelemei.</p>
+  <p>A térinformatika alapvető feladata, hogy a végtelenül bonyolult valóságot leegyszerűsített, számítógéppel kezelhető modellé alakítsa. A modellnek elég részletesnek kell lennie a feladat megoldásához, de minden egyszerűsítés információveszteséggel is jár.</p>
+  <p>Néhány alapfogalommal kezdem. A térinformatika, más néven geoinformatika az informatikának az az ága, amely helyhez köthető adatok gyűjtésével, kezelésével, elemzésével és megjelenítésével foglalkozik, és a térbeli döntéseket támogatja. A térinformatikai rendszer, a GIS az a számítógépes rendszer, amely ezeket a feladatokat elvégzi. Fontos különbség van az adat és az információ között. Az adat nyers tény, például egy szám vagy egy koordináta. Információ akkor lesz belőle, ha valamilyen cél érdekében értelmezzük és feldolgozzuk.</p>
+  <p>A GIS nem csak egy program. Hat eleme van. A hardver a fizikai eszközöket jelenti: számítógépeket, szervereket, GPS-t, plottert. A szoftver maga a GIS-program és az operációs rendszer. Az adatbázis tartalmazza a térbeli és a leíró adatokat, ez a rendszer lelke. Az alkalmazások a módszereket és eljárásokat jelentik, amelyekkel a feladatokat megoldjuk. A felhasználók a rendszergazdától az elemzőn át a végfelhasználóig terjednek. Végül a környezet a jogi, társadalmi és intézményi keret.</p>
+  <p>Ezeknek nagyon különböző a súlyuk. Ha a hardver költségét egynek vesszük, akkor a szoftveré nagyjából tíz, az adatbázisé száz, az emberi tényezőé pedig ezer. Ez azt üzeni, hogy a GIS elsősorban nem technológiai kérdés, hanem az adatokon és a szakembereken múlik.</p>
+  <p>Most a modellezés folyamatáról beszélek, amelynek négy lépcsője van. Egy példát végig is viszek rajta: egy konkrét házat a Petőfi utcában.</p>
+  <p>Az első az elméleti modell. Itt a cél alapján eldöntjük, mi fontos és mi hagyható el a valóságból. Ingatlan-nyilvántartásnál például a ház fontos, a kertben álló almafa nem. Ehhez a lépcsőhöz tartozik az entitás fogalma, amely a valós világ egy önálló, megkülönböztethető eleme. A példában ez maga a ház.</p>
+  <p>A második a logikai modell. Itt a kiválasztott elemeket rendezett szerkezetbe foglaljuk, meghatározzuk a tulajdonságaikat és a kapcsolataikat, de még nem kötjük konkrét szoftverhez. Ilyenkor készül például a relációs adatbázis terve. Ennek a lépcsőnek a fogalma az objektum, amely az entitás megfelelője az adatbázisban. A példában ez a táblázat egy sora a ház adataival.</p>
+  <p>A harmadik a fizikai modell, vagyis a tényleges számítógépes tárolás, raszteres vagy vektoros szerkezetben. Itt adjuk meg a koordinátákat. A fogalma a térbeli egyed, amely az objektum geometriai ábrázolása: pont, vonal vagy poligon. A példában ez a ház poligonja.</p>
+  <p>A negyedik a megjelenítési modell, tehát az, amit a felhasználó a képernyőn vagy a papírtérképen lát.</p>
+  <p>A modellezés közben négy tipikus problémával találkozunk.</p>
+  <p>Az első a változó világ problémája. A valóság bonyolult és folyton változik, ezért nem mindig egyértelmű, milyen alapelemet válasszunk. Néhány elszórt fát pontként ábrázolunk, a sűrű állományt viszont erdőként, poligonnal. De nehéz megmondani, hol van a kettő között a határ.</p>
+  <p>A második a méretarány problémája. Egy település Magyarország térképén egyetlen pont, a város alaptérképén viszont az utak és az épületek is önálló poligonok. Ideális lenne mindent teljes részletességgel tárolni, de ez a gyakorlatban nem megy.</p>
+  <p>A harmadik a besorolás, vagyis a klasszifikáció problémája. A valóságban a dolgok nem különülnek el élesen. Hol van pontosan az erdő széle, vagy hol végződik a mocsár és kezdődik a tó? Aki ezt megrajzolja, szubjektív döntést hoz.</p>
+  <p>A negyedik az, hogy az egyed hogyan jelenjen meg a modellben: vektorosan vagy raszteresen. A vektoros modell koordinátákkal megadott pontokból, vonalakból és poligonokból áll, és a határozott körvonalú tárgyakhoz való, például telekhatárhoz vagy épülethez. A raszteres modell szabályos cellákra osztja a teret, minden cellának egy értéke van, és a folyamatosan változó jelenségekhez jó, például domborzathoz vagy hőmérséklethez. Egyik sem jobb a másiknál, a feladat célja dönt.</p>
+  <p>Összefoglalva: mind a négy probléma közös gyökere az, hogy a modell éles és véges, a valóság viszont folytonos és átmenetekkel teli. Információt mindig veszítünk. A jó modell attól jó, hogy a cél szempontjából fontos információt tartja meg.</p>
+</section>
+
 <footer>
   <div><span class="k">Tárgy / tétel</span>Geoinformatikai adatgyűjtés — 12. tétel</div>
   <div><span class="k">Kulcsszavak</span>adat vs. információ · 6 alkotóelem · 1:10:100:1000 · entitás–objektum–egyed · 4 probléma</div>

@@ -573,6 +573,27 @@ footer .k{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:10px;let
 </div>
 </section>
 
+<section class="felelet" id="felelet" style="max-width:46em;font-size:17px;line-height:1.7;break-inside:auto">
+  <h2>Így felelnék: a teljes felelet szóban</h2>
+  <p>A tételem a potenciálról, a nehézségi gyorsulásról, valamint a Föld valódi és normál nehézségi erőteréről szól.</p>
+  <p>A fizikai geodézia alapfogalma a potenciál, amely az egységnyi tömegre jutó helyzeti energia. A nehézségi gyorsulás ennek a térbeli változása. A kettő tehát ugyanannak az erőtérnek két leírása: a potenciál egy szám a tér minden pontjában, a gyorsulás pedig egy vektor.</p>
+  <p>Egy tömegpont vagy gömb alakú bolygó potenciálja a fizikában szokásos alakban mínusz a gravitációs állandó szorozva a tömeggel, osztva a távolsággal. A negatív előjel azt jelenti, hogy a végtelenben a potenciál nulla, és a tömeghez közeledve egyre kisebb. Szemléletesen ez egy tölcsér, amelynek a meredeksége a nehézségi gyorsulás. A geodéziában a potenciált gyakran pozitív előjellel írják fel, de a fizikai tartalom ugyanaz.</p>
+  <p>A gravitációs erőtér konzervatív. Ez azt jelenti, hogy a két pont közötti mozgatáshoz szükséges munka nem függ az úttól, csak a két pont potenciáljának különbségétől.</p>
+  <p>A potenciál skalárfüggvény, mert minden ponthoz egyetlen számot rendel. Ebből a gradiens képzésével kapunk vektorfüggvényt. A gradiens a legnagyobb növekedés irányába mutat, és mindig merőleges a szintfelületekre, vagyis az azonos potenciálú felületekre. A nehézségi gyorsulás a potenciál gradiense. Ahol a szintfelületek sűrűbbek, ott a gyorsulás nagyobb, ahol ritkábbak, ott kisebb.</p>
+  <p>A potenciál második deriváltjait két egyenlet írja le. A tömegeken kívül a Laplace-egyenlet érvényes, amely szerint a második deriváltak összege nulla. A tömegeken belül a Poisson-egyenlet, amely szerint ez az összeg a helyi sűrűséggel arányos: mínusz négy pí szorozva a gravitációs állandóval és a sűrűséggel.</p>
+  <p>A Föld azonban forog, ezért a gravitációs vonzáson kívül centrifugális erő is hat. A nehézségi gyorsulás a kettő vektori összege. A centrifugális erő kifelé mutat, a pólusokon nulla, az Egyenlítőn a legnagyobb. A Poisson-egyenlet ilyenkor kiegészül egy taggal, amely a forgási szögsebesség négyzetének a kétszerese.</p>
+  <p>A Föld valódi erőtere nagyon bonyolult, mert a tömegeloszlása egyenetlen. Ezért bevezetünk egy szabályos, számítható modellt: egy egyenletesen forgó ellipszoidot, amelynek a felszíne szintfelület. Ennek az erőterét normál erőtérnek nevezzük.</p>
+  <p>A normál nehézségi gyorsulás két dologtól függ. Függ a szélességtől: az Egyenlítőn a legkisebb, mert ott a legnagyobb a centrifugális erő és a sugár is, és a pólusok felé növekszik. Ezt a Somigliana-féle képlet írja le. És függ a magasságtól: felfelé haladva csökken, a felszín közelében méterenként nagyjából három tized milligallal.</p>
+  <p>A tétel legfontosabb része az, hogyan tér el a valódi erőtér a normál erőtértől. Ezt öt fogalommal írjuk le.</p>
+  <p>Az első a geoid. Ez a valódi erőtérnek az a szintfelülete, amely az óceánok közepes vízszintjével esik egybe, és a kontinensek alatt is folytatódik. Szabálytalan alakú.</p>
+  <p>A második a geoidunduláció. Ez a geoid és az ellipszoid közötti távolság, amely a Földön nagyjából plusz-mínusz száz méter között változik. Az ellipszoid feletti magasság az ortométeres magasság és a geoidunduláció összege. Ezt használjuk a GNSS-magasságok átszámításánál.</p>
+  <p>A harmadik a potenciálzavar. Egy adott pontban a valódi és a normál potenciál különbsége.</p>
+  <p>A negyedik a függővonal-elhajlás. Ez a valódi függővonal és az ellipszoid normálisa közötti szög. Két összetevője van: egy észak–déli és egy kelet–nyugati irányú, ezeket kszível és étával jelöljük.</p>
+  <p>Az ötödik a nehézségi rendellenesség. Ez a geoidon érvényes valódi nehézségi gyorsulás és az ellipszoidon számított normál gyorsulás különbsége.</p>
+  <p>Ez az öt mennyiség nem független egymástól, mindegyik a potenciálzavarhoz kapcsolódik. A geoidunduláció úgy kapható meg belőle, hogy elosztjuk a normál nehézségi gyorsulással, ez a Bruns-képlet. A függővonal-elhajlás a potenciálzavar vízszintes változásából, a nehézségi rendellenesség pedig elsősorban a függőleges változásából vezethető le.</p>
+  <p>Összefoglalva: ezért mondhatjuk, hogy a fizikai geodézia központi feladata a potenciálzavar meghatározása. Ha azt ismerjük, a geoid alakja és a többi eltérés is levezethető belőle.</p>
+</section>
+
 <footer>
   <div><span class="k">Tárgy / tétel</span>Geoinformatikai alkalmazások — 11. tétel</div>
   <div><span class="k">Kulcsszavak</span>U = E/m · ΔU = −4πGρ · ΔW = −4πGρ + 2ω² · Φ = ½ω²(x²+y²) · −0,3086 mGal/m · h = H + N · T = W − U · ξ, η · Δg</div>

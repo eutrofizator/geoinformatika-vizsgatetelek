@@ -613,6 +613,29 @@ footer .k{font-family:"Bahnschrift","Arial Narrow",sans-serif;font-size:10px;let
 </div>
 </section>
 
+<section class="felelet" id="felelet" style="max-width:46em;font-size:17px;line-height:1.7;break-inside:auto">
+  <h2>Így felelnék: a teljes felelet szóban</h2>
+  <p>A tételem a felsőgeodézia vonatkoztatási és koordináta-rendszereiről, valamint a vonatkoztatási ellipszoidok meghatározásáról, elhelyezéséről és tájékozásáról szól.</p>
+  <p>A felsőgeodézia a Föld alakjával, méretével és nehézségi erőterével, valamint az országos és globális alapponthálózatokkal foglalkozik. A Föld fizikai alakja, a geoid szabálytalan, ezért a számításokhoz egy szabályos matematikai felületet, forgásellipszoidot használunk. Három kérdésre válaszolok: hogyan határozzuk meg az ellipszoidot, hogyan illesztjük a Földhöz, és milyen koordináta-rendszerekben dolgozunk.</p>
+  <p>A Föld méretét elsőként Eratoszthenész határozta meg tudományos módon, az időszámításunk előtti harmadik században. Megfigyelte, hogy a nyári napfordulón Syenében a Nap merőlegesen süt, Alexandriában viszont a sugarak hét egész két tized fokos szöget zárnak be a függőlegessel. A két város távolsága úgy aránylik a Föld kerületéhez, mint ez a szög a teljes körhöz.</p>
+  <p>A Föld alakját a 17–18. században tisztázták. Newton elméletileg levezette, hogy a forgás miatt a Föld a pólusoknál lapult. Ezt a Francia Tudományos Akadémia fokmérései igazolták, amelyeket Lappföldön és Peruban végeztek. Azt mutatták ki, hogy egy foknyi meridiánív a pólusok felé hosszabb.</p>
+  <p>Az ellipszoidon egy pontban két fő görbületi sugarat használunk. A meridiángörbületi sugár az észak–déli irányú metszet görbületét írja le. A harántgörbületi sugár az erre merőleges metszetét, és a forgástengelyig tart. Mindkettő függ a szélességtől. A mért ívhosszakból ezek, majd az ellipszoid méretei is kiszámíthatók.</p>
+  <p>A különböző kontinenseken végzett mérések eltérő ellipszoidokat adtak. Ennek az okát Listing ismerte fel 1873-ban: a nehézségi erőtér rendellenességei miatt a függővonal elhajlik, ezért minden mérés a helyi geoidhoz simuló ellipszoidot adja. A geoid fogalmát is ő vezette be. A nevezetes ellipszoidok közül megemlítem a Bessel-félét, amelyet a régi magyar hálózatokban használtak, a Hayford-félét, a Kraszovszkij-félét, amely a katonai térképek alapja volt, és a WGS84-et, amely globális, műholdas ellipszoid.</p>
+  <p>A második kérdés az elhelyezés, vagyis a dátum. Háromféle van.</p>
+  <p>Az önkényes elhelyezésnél egyetlen kezdőpontot választunk, és ott a függővonal-elhajlást nullának tekintjük. Ilyen volt a régi budapesti rendszer a Gellérthegy kezdőponttal. Egyszerű, de csak kisebb hálózatokhoz jó.</p>
+  <p>A relatív elhelyezésnél az a cél, hogy az ellipszoid az adott ország alatt a lehető legjobban simuljon a geoidhoz, vagyis a függővonal-elhajlások négyzetösszege minimális legyen. A hálózat tájékozását Laplace-pontokkal biztosítják. Ezeken csillagászati azimutot mérnek, ami független ellenőrzést ad, és megakadályozza, hogy a hálózat észrevétlenül elforduljon. Ilyen a mai magyar HD72 rendszer, amely az IUGG67 ellipszoidot használja, a Szőlőhegy alapponton rögzítve.</p>
+  <p>Az abszolút, más néven geocentrikus elhelyezésnél az ellipszoid középpontja a Föld tömegközéppontjával, a tengelye az átlagos forgástengellyel esik egybe. Ez a műholdakkal vált lehetségessé, és ilyen a WGS84.</p>
+  <p>A harmadik kérdés a koordináta-rendszerek.</p>
+  <p>A geocentrikus térbeli derékszögű rendszer origója a Föld tömegközéppontja. A Z tengely a forgástengely északi irányába mutat, az X tengely a greenwichi meridián és az Egyenlítő metszéspontja felé, az Y pedig kilencven fokkal keletre.</p>
+  <p>Az ellipszoidi rendszerben szélességet, hosszúságot és ellipszoid feletti magasságot adunk meg. A szélesség az ellipszoid normálisának az Egyenlítő síkjával bezárt szöge. A kettő között zárt képletekkel lehet átszámítani.</p>
+  <p>A topocentrikus rendszer helyi, az origója maga a megfigyelési pont. A tengelyei keletre, északra és felfelé mutatnak.</p>
+  <p>A vetületi rendszer síkkoordinátákat ad, például az EOV vagy az UTM. Ez azonban nem valódi térbeli derékszögű rendszer.</p>
+  <p>Végül a korszerű rendszerekről. A kontinensek évente néhány centimétert mozognak, ezért a globális rendszerben a pontok koordinátái folyamatosan változnak. Erre két megoldás van.</p>
+  <p>Az ITRF a nemzetközi földi vonatkoztatási rendszer megvalósítása. Obszervatóriumok koordinátáiból és éves sebességvektoraiból áll. Mindig meg kell adni hozzá az epochát, vagyis azt az időpontot, amelyre a koordináták vonatkoznak.</p>
+  <p>Az ETRS89 az európai kőzetlemezhez van rögzítve. 1989 elején egybeesett az ITRF-fel, azóta együtt mozog a lemezzel. Ezért Európán belül a koordináták gyakorlatilag nem változnak. Ez a hazai GNSS-mérések, például a GNSSnet.hu alaprendszere is.</p>
+  <p>Összefoglalva: a koordináta önmagában kevés. Mindig meg kell mondani, melyik ellipszoidon, milyen elhelyezéssel és milyen koordináta-rendszerben értelmezzük, a globális rendszereknél pedig azt is, hogy melyik időpontra.</p>
+</section>
+
 <footer>
   <div><span class="k">Tárgy / tétel</span>Geoinformatikai alkalmazások — 13. tétel</div>
   <div><span class="k">Kulcsszavak</span>7,2° · fokmérés · M és N · Listing 1873 · Bessel/Kraszovszkij/WGS84 · Laplace-pont · Szőlőhegy · ITRF epocha · ETRS89</div>
